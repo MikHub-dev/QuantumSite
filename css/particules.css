@@ -1,0 +1,17 @@
+/* Version : 1.0 */
+/* QuantumSite — page « Particules et ondes » : complète css/videos.css. */
+.po-groupe {
+  margin: 2.25rem 0 1rem;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 500;
+  color: var(--texte);
+}
+.videos-titre + .po-groupe { margin-top: 0; }
+.video .regarder { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; }
+.po-fiche {
+  position: relative;
+  z-index: 2;                    /* reste cliquable au-dessus du lien étiré de la carte */
+  color: var(--texte);
+  text-underline-offset: 0.2em;
+}
+.po-fiche:hover, .po-fiche:focus-visible { color: var(--couleur); }
