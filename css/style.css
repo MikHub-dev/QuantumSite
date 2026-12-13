@@ -1,4 +1,4 @@
-/* Version : 2.10 */
+/* Version : 2.16 */
 /* ===== QuantumSite — feuille de style commune ===== */
 
 :root {
@@ -257,6 +257,10 @@ html:has(.frise), body.page-frise { overflow: hidden; }
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid rgba(95, 212, 255, 0.18);
 }
+/* Le bouton « Mon code ZF » (js/famzak-progres.js) flotte en bas à droite : la barre lui laisse sa place */
+@media (min-width: 1200px) { .planche-nav { padding-right: 16rem; } }
+/* Écrans plus étroits : pas la place à droite, le bouton passe juste au-dessus de la barre */
+@media (max-width: 1199px) { body:has(.planche-nav) .fzp-bouton { bottom: calc(3rem + 10px); } }
 .pn-milieu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; }
 .pn-lien { font-size: 0.98rem; color: var(--texte-doux); text-decoration: none; transition: color 0.15s; }
 .pn-lien:hover, .pn-lien:focus-visible { color: var(--cyan); }
