@@ -1,4 +1,4 @@
-/* Version : 2.16 */
+/* Version : 2.17 */
 /* ===== QuantumSite — feuille de style commune ===== */
 
 :root {
@@ -257,10 +257,10 @@ html:has(.frise), body.page-frise { overflow: hidden; }
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid rgba(95, 212, 255, 0.18);
 }
-/* Le bouton « Mon code ZF » (js/famzak-progres.js) flotte en bas à droite : la barre lui laisse sa place */
-@media (min-width: 1200px) { .planche-nav { padding-right: 16rem; } }
-/* Écrans plus étroits : pas la place à droite, le bouton passe juste au-dessus de la barre */
-@media (max-width: 1199px) { body:has(.planche-nav) .fzp-bouton { bottom: calc(3rem + 10px); } }
+/* Le bouton « Mon code ZF » (js/famzak-progres.js) : sur les planches, en bas à gauche, sur le menu
+   vertical, pour ne recouvrir aucun lien de la barre de navigation */
+body:has(.planche-nav) .fzp-bouton { left: 6px; right: auto; bottom: 10px; max-width: calc(var(--largeur-lateral) - 12px); white-space: normal; overflow-wrap: anywhere; }
+body:has(.planche-nav) .menu-lateral { padding-bottom: 4.5rem; }
 .pn-milieu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; }
 .pn-lien { font-size: 0.98rem; color: var(--texte-doux); text-decoration: none; transition: color 0.15s; }
 .pn-lien:hover, .pn-lien:focus-visible { color: var(--cyan); }
@@ -326,12 +326,3 @@ html:has(.frise), body.page-frise { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .menu a, .menu a::after, .menu-lateral a { transition: none; }
 }
-
-/* Défi interactif (planche 6 du confinement) */
-.pn-defi { font: inherit; cursor: pointer; background: rgba(243,207,122,.12); border: 1px solid rgba(243,207,122,.6); color: inherit; border-radius: 999px; padding: 2px 12px; }
-.defi-dialog { max-width: 640px; width: calc(100% - 32px); max-height: calc(100vh - 40px); overflow: auto; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; background: #0e1726; color: #e8eef8; padding: 22px 24px; }
-.defi-dialog::backdrop { background: rgba(3,8,18,.72); }
-.defi-dialog h2 { margin: 0 0 6px; }
-.defi-intro { opacity: .85; margin: 0 0 6px; }
-.defi-fermer { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: inherit; font-size: 20px; cursor: pointer; }
-.defi-badge { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(243,207,122,.14); border: 1px solid rgba(243,207,122,.6); }
