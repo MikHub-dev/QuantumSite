@@ -1,4 +1,4 @@
-// Version : 1.3
+// Version : 1.4
 /* =====================================================================
    QuantumSite — recherche unique du site (barre à droite du menu horizontal)
    ---------------------------------------------------------------------
@@ -30,6 +30,16 @@
   "use strict";
 
   const SEARCH_PAGE_SIZE = 50;
+
+  // Recherche commune FamZakSites (servie par RoutineSite) : après les résultats du site,
+  // un bloc « Dans les autres sites FamZakSites », regroupé par site.
+  if (!window.FamZakRecherche && !document.querySelector("script[data-famzak-recherche]")) {
+    const s = document.createElement("script");
+    s.src = "https://mikhub-dev.github.io/RoutineSite/famzak-recherche.js?v=1";
+    s.async = true;
+    s.setAttribute("data-famzak-recherche", "");
+    document.head.appendChild(s);
+  }
 
   /* ---------- Texte : normalisation, échappement ---------- */
 
@@ -483,6 +493,8 @@
       ${jumps}
       ${body}
     `;
+    // Recherche commune FamZakSites : les autres sites, à la suite.
+    if (window.FamZakRecherche) window.FamZakRecherche.completer(contenu, q);
     panneau.scrollTop = 0;
   }
 
