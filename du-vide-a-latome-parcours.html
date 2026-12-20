@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du vide à l'atome</title>
+<meta name="claude:search" content="Parcours interactif en quinze étapes sur la théorie quantique des champs : une scène 3D animée, le vide qui bout, sert de décor permanent. On part du champ qui fluctue, on ajoute un quantum, une première particule, puis l'électron, le vertex avec le photon, le proton, le neutron, la force nucléaire, le noyau, la liaison, la boucle interne, la molécule, la matière à 10^29 particules et un zoom jusqu'aux quarks. Style sombre, surfaces en maillage, plans complexes et schémas animés, textes courts avec à retenir et limites de l'image.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* une scène sombre permanente, texte en colonne éditoriale dessous */
+  --bg:#080d1f; --panel:#0e1631; --line:#243158; --ink:#e9ecff; --muted:#aab4e8;
+  --lav:#a8a6ff; --amber:#e8b04a; --gray:#4a5272;
+  --ui:'Manrope',system-ui,sans-serif; --serif:'Newsreader',Georgia,serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--serif);font-size:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+header h1{font-family:var(--ui);font-weight:700;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--lav);margin:0}
+header p{margin:0;font-size:26px;line-height:1.25;font-weight:500;text-wrap:balance;max-width:34ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+nav button,.ctl button{font-family:var(--ui);font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+nav button{padding:7px 11px;font-size:13px}
+nav button:hover,.ctl button:hover{border-color:#44558f}
+nav button:focus-visible,.ctl button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+nav button[aria-current="step"],.ctl button.on{background:var(--gray);border-color:var(--gray);color:#fff}
+nav button .n{opacity:.7;margin-right:5px}
+.scene{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1128}
+canvas{display:block;width:100%;aspect-ratio:940/560}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Du vide à l'atome</h1>
+    <p id="lede">Un champ, un quantum d'énergie, et une bosse qui se déplace.</p>
+  </header>
+  <nav id="nav" aria-label="Étapes"></nav>
+  <div class="scene"><canvas id="scene" role="img" aria-label="Scène 3D : le vide qui bout, des nappes de champ qui fluctuent"></canvas></div>
+  <div class="zc" id="zwrap" hidden><label id="zlab" for="zin">Z</label><div class="zw"><input id="zin" type="range" min="1" max="10" step="1" value="1"><div class="zt" id="zticks"></div></div><output id="zout" for="zin"></output></div>
+</div>
+<style>
+.wrap2{max-width:1000px;margin:0 auto;padding:0 16px 64px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:6px}
+.cols h2{font-family:var(--ui);font-size:22px;font-weight:700;margin:0 0 10px;text-wrap:balance}
+.cols p{margin:0 0 12px;max-width:62ch}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px;margin-bottom:14px}
+.card h3{font-family:var(--ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px;color:var(--amber)}
+.card.lim h3{color:var(--lav)}
+.card ul{margin:0;padding-left:1.1em;font-size:16px;line-height:1.5}
+.card li{margin:0 0 6px}
+.card p{font-size:16px;line-height:1.5;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.ctl .sp{flex:1}
+.ctl button[disabled]{opacity:.45;cursor:default}
+.zc{display:flex;align-items:flex-start;gap:14px;font-family:var(--ui);font-size:15px;font-weight:600;color:var(--muted);margin:12px 0 0}
+.zc>label,.zc output{line-height:20px}
+.zc[hidden]{display:none}
+.zw{flex:1;max-width:480px;position:relative}
+.zw input{width:100%;margin:0;display:block;height:20px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.zw input::-webkit-slider-runnable-track{height:4px;background:#2a3566;border-radius:2px}
+.zw input::-moz-range-track{height:4px;background:#2a3566;border-radius:2px}
+.zw input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#a8a6ff;margin-top:-6px;border:0}
+.zw input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#a8a6ff;border:0}
+.zt{position:relative;height:46px;margin-top:4px}
+.zt:empty{display:none}
+.zt button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;color:var(--muted);font:600 14px var(--ui);cursor:pointer;text-align:center;padding:0 4px;white-space:nowrap;line-height:1.25}
+.zt button::before{content:"";display:block;width:2px;height:7px;margin:0 auto 3px;background:currentColor;opacity:.6}
+.zt button small{display:block;font-size:11.5px;font-weight:500}
+.zt button.on{color:var(--ink)}
+.zt button.on::before{opacity:1;background:#ffd24a}
+.zt button:focus-visible{outline:2px solid #a8a6ff;outline-offset:2px;border-radius:4px}
+.zc output{min-width:7.5em;color:var(--ink)}
+@media (max-width:760px){.cols{grid-template-columns:1fr;gap:6px}}
+</style>
+<div class="wrap2">
+  <div class="cols">
+    <div>
+      <h2 id="ttl"></h2>
+      <div id="txt"></div>
+    </div>
+    <div>
+      <div class="card"><h3>À retenir</h3><ul id="keep"></ul></div>
+      <div class="card lim"><h3>Limite de l'image</h3><p id="lim"></p></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button id="prev" type="button">Précédent</button>
+    <button id="next" type="button">Suivant</button>
+    <span class="sp"></span>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+  </div>
+</div>
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+const LW=940,LH=560,PI=Math.PI;
+const CX0=470,FOC=1500,DIST=6;
+const PB=436,PC=488; // haut et centre du bandeau du bas
+const XP=0.12,YP=-0.22,PS=30;
+const BLUE=[106,165,255],LAV=[172,168,255],TEAL=[92,214,190],ROSE=[255,128,150],GRN=[128,222,106],ORG=[255,160,90];
+const STEPS=[
+{t:'Le vide qui bout',short:'Le vide',lede:'Un champ qui fluctue, sans rien créer ni emprunter.',
+ sub:'état du champ : vide, n = 0',leg:null,fields:[['champ scalaire (jouet)',BLUE]],
+ txt:['Le champ est une surface qui existe en chaque point de l\'espace. Dans son état d\'énergie minimale, cette surface n\'est pas plate : elle ondule en permanence autour de zéro.','La sonde ambrée suit la valeur du champ en un point. Sa courbe oscille de part et d\'autre de la ligne zéro, et sa moyenne est nulle.'],
+ keep:['La valeur moyenne est nulle : ⟨φ⟩ = 0.','Les fluctuations ne le sont pas : ⟨φ²⟩ > 0.','Rien n\'est créé ni emprunté : c\'est l\'état d\'énergie minimale.'],
+ lim:'La surface est un tirage représentatif. Le champ quantique est un opérateur : ses valeurs en un point n\'existent pas avant mesure. Le champ dessiné est le plus simple, un champ scalaire.'},
+{t:'Le champ est une somme d\'oscillateurs',short:'Oscillateurs',lede:'Chaque mode est un oscillateur, avec une amplitude complexe.',
+ sub:'chaque mode : un oscillateur dans son état fondamental',leg:null,fields:[['champ scalaire (jouet)',BLUE]],
+ txt:['On peut découper le champ en modes. Chaque mode se comporte comme un ressort quantique, caractérisé par une amplitude complexe : un module et une phase.','Dans le vide, cette amplitude tourne à la fréquence du mode et reste dans un nuage centré à l\'origine : moyenne nulle, bruit non nul. Plus la fréquence est haute, plus le nuage est étroit.'],
+ keep:['Un mode est un oscillateur quantique.','Son amplitude complexe tourne dans un plan.','Le vide est un nuage centré à l\'origine : amplitude moyenne nulle.'],
+ lim:'Cinq modes seulement, alors qu\'un vrai champ en a une infinité. Le nuage est une distribution de Wigner, une quasi-probabilité. La surface et les plans sont deux vues du même vide, pas du même tirage.'},
+{t:'Ajouter un quantum',short:'Un quantum',lede:'Un mode passe de n = 0 à n = 1.',
+ sub:'un mode excité : n = 1, énergie 3/2 ħω',leg:'jaune : onde régulière du quantum',fields:[['champ scalaire (jouet)',LAV]],
+ txt:['Donner un quantum d\'énergie ħω à un mode, c\'est le faire passer de n = 0 à n = 1. Son nuage devient un anneau : le module de l\'amplitude est bien défini, mais la phase est libre.','Sur la surface, une onde régulière, tracée en jaune, apparaît, étalée sur tout l\'espace. Le quantum n\'est nulle part en particulier : la crête n\'est pas la particule.'],
+ keep:['Un quantum est la plus petite excitation d\'un mode : E = 3/2 ħω au lieu de ½ ħω.','Nombre exact (n = 1) : la phase est indéfinie.','La moyenne du champ reste nulle : ⟨φ⟩ = 0.'],
+ lim:'L\'onde dessinée est un tirage avec une phase fixée : à chaque mesure, la crête serait ailleurs. Un état à un quantum exact n\'a pas de position. Le bruit du vide continue de se superposer.'},
+{t:'La première particule',short:'Particule',lede:'Une bosse qui se déplace sur le fond du vide.',
+ sub:'1 particule (localisée) = 1 paquet d\'ondes',leg:'jaune : ondes du quantum, superposées',fields:[['champ scalaire (jouet)',LAV]],
+ txt:['Pour obtenir une particule que l\'on peut situer et qui se déplace, on superpose des états à un quantum dans plusieurs modes, avec des phases alignées sous la bosse.','Les ondes jaunes sont celles du quantum. Les flèches des modes s\'éventaillent à mesure que la bosse avance, puis se réalignent quand elle revient. La bosse est un paquet d\'ondes posé sur un vide qui continue de bouillir.'],
+ keep:['Particule localisée = superposition de modes : Σ c_k |1_k⟩.','Phases alignées : la bosse est localisée. Plus de modes : bosse plus étroite.','Le vide fluctue toujours sous la particule.'],
+ lim:'La bosse est la zone où l\'on a le plus de chances de trouver le quantum, pas un objet. Ici le champ est scalaire, sans masse, charge ni spin : ce n\'est pas encore un électron. Le paquet est dessiné comme un état cohérent, dont n moyen vaut environ 1.'},
+{t:'Changer de champ : l\'électron',short:'L\'électron',lede:'Un autre champ, avec ses propres propriétés.',
+ sub:'un quantum du champ de l\'électron',leg:'jaune : le quantum du champ de l\'électron',fields:[['champ de l\'électron',TEAL]],
+ txt:['Le champ scalaire était un jouet. L\'électron est une excitation d\'un autre champ, le champ de l\'électron, qui existe lui aussi partout et fluctue lui aussi dans son vide.','Ce champ impose trois propriétés : une charge −e, un spin ½ et une masse. Il impose aussi une règle : deux électrons ne peuvent pas occuper le même état (principe de Pauli).'],
+ keep:['Un champ par type de particule : l\'électron n\'est pas une bosse du champ scalaire.','Charge −e, spin ½, masse m : les trois propriétés viennent du champ.','Fermion : jamais deux électrons dans le même état.'],
+ lim:'La nappe dessinée a une seule valeur par point, comme le champ scalaire. Le vrai champ de l\'électron est un spineur à quatre composantes, que cette surface ne peut pas montrer. Le paquet et son vide sont dessinés comme à l\'étape 4.'},
+{t:'Le vertex : l\'électron et le champ du photon',short:'Le vertex',lede:'Deux champs couplés se rencontrent en un point.',
+ sub:'vertex (sommet) : couplage de lignes de plusieurs champs et lois de conservation',leg:'jaune : les quanta qui passent d\'un champ à l\'autre',fields:[['champ de l\'électron',TEAL],['champ du photon',ROSE]],
+ txt:['Une deuxième nappe apparaît : le champ électromagnétique, dont les quanta sont les photons. L\'électron est chargé, donc les deux champs sont couplés : une excitation de l\'un peut en faire naître une dans l\'autre.','Ce point de rencontre est un vertex : un électron entre, un électron sort, un photon est émis ou absorbé. L\'intensité du couplage est fixée par la charge e (α ≈ 1/137).'],
+ keep:['Vertex = un électron entrant, un sortant, un photon.','Couplage fixé par e, avec α ≈ 1/137.','Charge, énergie et impulsion sont conservées au vertex.'],
+ lim:'Un électron libre ne peut pas émettre un photon réel : l\'énergie et l\'impulsion ne se conservent pas. Un vertex isolé n\'a de sens que dans un diagramme plus grand, où l\'une des lignes est virtuelle. L\'animation montre un vertex seul pour la lisibilité.'},
+{t:'Les 25 champs du Modèle standard',short:'Les 25 champs',lede:'Chaque particule est le quantum de l\'un de ces champs.',
+ sub:'les 25 champs du Modèle standard et leurs couplages',leg:'jaune : les quanta échangés quand un couplage est actif',fields:[],
+ txt:['Le Modèle standard compte 25 champs quantiques, en comptant chaque champ de force séparément. 12 champs de matière : six quarks (up, down, charm, strange, top, bottom), trois leptons chargés (électron, muon, tau) et leurs trois neutrinos, rangés en trois générations. 12 champs de force : le photon, W⁺, W⁻, Z et huit gluons. Et 1 champ de Higgs. Le champ de l\'électron des étapes précédentes n\'est donc que l\'un des 25.','Dans le vide, chacun fluctue seul. Un couplage relie certains champs entre eux : le curseur choisit une interaction. L\'électromagnétique couple le photon à tout champ de charge électrique. La forte couple les gluons aux quarks, et aux gluons eux-mêmes. La faible, par W et Z, touche tous les fermions, neutrinos compris, et peut changer leur saveur. Le Higgs se couple aux champs massifs. Chaque trait est un vertex, comme à l\'étape précédente.'],
+ keep:['25 champs : 12 de matière, 12 de force, 1 de Higgs.','Chaque particule est un quantum de l\'un d\'eux.','Une interaction relie certains champs, jamais tous.'],
+ lim:'Le nombre 25 dépend du décompte : en regroupant les huit gluons, et W⁺ avec W⁻, on parle de 17 particules. Les trois couleurs des quarks, les spins et le mélange électrofaible (le photon et le Z sont des combinaisons de deux autres champs) ne sont pas dessinés. Les neutrinos sont sans masse dans la version minimale du modèle, alors que l\'expérience montre qu\'ils en ont une. La gravitation n\'en fait pas partie.'},
+{t:'Le noyau : le proton',short:'Le proton',lede:'Un noyau fait de trois quarks et de gluons.',
+ sub:'proton : trois quarks liés par des gluons',leg:'jaune : les excitations, quarks et gluons',fields:[['champ des quarks',GRN],['champ des gluons',ORG]],
+ txt:['Le noyau de l\'hydrogène est un proton. Ce n\'est pas une excitation d\'un seul champ : c\'est un état lié de trois quarks (deux up, un down), maintenus ensemble par le champ des gluons.','Sa masse vient pour l\'essentiel de l\'énergie du lien, pas des quarks : les trois quarks pèsent environ 1 % du total.'],
+ keep:['Proton = 3 quarks + gluons, confinés.','Environ 99 % de la masse : énergie de liaison.','Vu de loin, il se comporte comme une particule de charge +e.'],
+ lim:'Le dessin montre trois paquets et trois liens. Le vrai proton est une mer de quarks, d\'antiquarks et de gluons en perpétuel mouvement, que l\'on ne sait pas calculer simplement. Les trois couleurs sont des étiquettes, pas des couleurs que l\'on voit.'},
+{t:'Le neutron : l\'autre nucléon',short:'Le neutron',lede:'Un cousin du proton, sans charge.',
+ sub:'neutron : un quark up, deux quarks down',leg:'jaune : les excitations, quarks et gluons',fields:[['champ des quarks',GRN],['champ des gluons',ORG]],
+ txt:['Le noyau de presque tous les atomes contient aussi des neutrons. Un neutron est fait des mêmes ingrédients que le proton, assemblés autrement : un quark up et deux quarks down, au lieu de deux up et un down.','Les charges des quarks sont +2/3 pour un up et −1/3 pour un down. Pour le neutron, 2/3 − 1/3 − 1/3 = 0 : il est neutre. Il est à peine plus lourd que le proton, d\'environ 1,3 MeV.'],
+ keep:['Neutron = udd, proton = uud : mêmes champs, autre assemblage.','Charges des quarks : up +2/3, down −1/3. Total du neutron : 0.','Masses : neutron ≈ 939,6 MeV, proton ≈ 938,3 MeV.'],
+ lim:'Comme pour le proton, trois paquets et trois liens ne sont qu\'un schéma d\'un état très complexe. Le neutron libre n\'est pas stable : il se désintègre en environ 15 minutes. Cette désintégration fait intervenir un autre champ, que ce parcours ne traite pas.'},
+{t:'La force nucléaire entre nucléons',short:'Force nucléaire',lede:'Un reste de la force des gluons les fait tenir ensemble.',
+ sub:'deutéron : un proton et un neutron liés',leg:'jaune : les quanta échangés entre les deux nucléons',fields:[['champ des quarks',GRN],['champ des gluons',ORG]],
+ txt:['Un proton et un neutron sont chacun neutres vis-à-vis de la force des gluons, un peu comme deux molécules neutres. Il reste pourtant une attraction résiduelle, de très courte portée, de l\'ordre du femtomètre. Elle passe par l\'échange de quanta légers, les mésons, dont le plus léger est le pion.','Cette force est attractive autour de 1 fm et fortement répulsive à plus courte distance. Elle l\'emporte sur la répulsion électrique entre protons, ce qui permet à un noyau de tenir. Le plus simple est le deutéron : un proton et un neutron, liés par 2,2 MeV.'],
+ keep:['Force nucléaire = reste de la force des gluons, comme les forces de Van der Waals pour l\'électricité.','Portée de l\'ordre de 1 à 2 fm, répulsive au cœur.','Deutéron : proton + neutron, énergie de liaison 2,2 MeV.'],
+ lim:'La courbe est schématique : le potentiel nucléaire réel dépend aussi du spin et se déduit surtout de mesures. Les quanta jaunes échangés sont une image des lignes internes, comme pour le photon.'},
+{t:'Le noyau : protons et neutrons',short:'Le noyau',lede:'Les neutrons font tenir ce que les protons repousseraient.',
+ sub:'noyau : protons et neutrons liés',leg:'jaune : les nucléons du noyau',fields:[['champ des quarks',GRN],['champ des gluons',ORG]],
+ txt:['Un noyau rassemble Z protons et N neutrons. Les protons se repoussent par la force électrique, qui agit à longue portée, tandis que la force nucléaire n\'agit qu\'entre voisins immédiats. Quand le noyau grossit, il faut donc de plus en plus de neutrons pour le garder stable.','Le nombre Z fixe l\'élément, donc les électrons et la chimie. Le nombre N fixe l\'isotope : même élément, masse différente. Choisissez un noyau avec le curseur.'],
+ keep:['Z protons = l\'élément. N neutrons = l\'isotope.','Les neutrons attirent par la force nucléaire sans ajouter de répulsion électrique.','Atomes légers : N ≈ Z. Atomes lourds : N > Z.'],
+ lim:'Les nucléons sont dessinés comme des points dans un amas. Le vrai noyau est un système quantique : les nucléons occupent des couches, comme les électrons, et ne sont pas immobiles. Le tritium est radioactif, les autres noyaux proposés sont stables.'},
+{t:'La liaison : l\'atome d\'hydrogène',short:'La liaison',lede:'Une onde stationnaire autour du proton.',
+ sub:'état lié : orbitale 1s de l\'hydrogène',leg:'jaune : onde stationnaire de l\'électron',fields:[['champ de l\'électron',TEAL],['champ du photon',ROSE]],
+ txt:['Prenons l\'hydrogène ordinaire, dont le noyau est un proton seul. Le proton et l\'électron s\'attirent en échangeant des photons. Le résultat n\'est pas un électron qui tourne : c\'est un état lié, une onde stationnaire du champ de l\'électron autour du proton, l\'orbitale 1s.','La forme du nuage ne bouge plus, seule sa phase tourne, à la fréquence E/ħ. Les niveaux d\'énergie sont discrets : −13,6 eV pour le plus bas.'],
+ keep:['Liaison = échange de photons entre proton et électron.','Orbitale = onde stationnaire : forme fixe, phase qui tourne.','Niveaux discrets : −13,6 eV, −3,4 eV, −1,5 eV…'],
+ lim:'Les photons échangés ne sont pas de petites balles qui font la navette : c\'est une image des lignes internes du calcul. Les niveaux se calculent d\'abord par la mécanique quantique à un électron. La théorie des champs apporte les corrections.'},
+{t:'La boucle interne : l\'atome corrigé',short:'La boucle',lede:'Le vide agite l\'électron et décale ses niveaux.',
+ sub:'le vide agite l\'électron : boucle interne',leg:'jaune : l\'orbitale, légèrement agitée par le vide',fields:[['champ de l\'électron',TEAL],['champ du photon (vide agité)',ROSE]],
+ txt:['L\'électron peut émettre un photon et le réabsorber aussitôt : c\'est une boucle interne, avec deux vertex. Le vide du champ du photon agite ainsi légèrement l\'électron et modifie un peu l\'énergie de ses niveaux.','Effet mesuré : le niveau 2s de l\'hydrogène se trouve environ 1058 MHz au-dessus du niveau 2p, alors que la théorie sans boucle les donne identiques. Cette mesure de 1947 est le déplacement de Lamb.'],
+ keep:['Boucle = un photon émis et réabsorbé par le même électron.','Elle vient des fluctuations du vide et du couplage.','Preuve : le déplacement de Lamb, environ 1058 MHz.'],
+ lim:'La boucle n\'est pas un événement que l\'on observe : c\'est un terme du calcul, et la somme de tous ces termes donne le décalage. L\'écart entre les niveaux est très exagéré sur le dessin : il vaut environ 4 millionièmes d\'électronvolt. L\'agitation du nuage est une image heuristique.'},
+{t:'La molécule : des atomes qui partagent leurs électrons',short:'La molécule',lede:'Une orbitale commune relie deux noyaux.',
+ sub:'molécule H₂ : une orbitale partagée par deux noyaux',leg:'jaune : l\'orbitale liante',fields:[],
+ txt:['Quand deux atomes d\'hydrogène se rapprochent, leurs orbitales 1s se recouvrent. Il en sort deux orbitales communes : une orbitale liante, d\'énergie plus basse, et une orbitale antiliante, plus haute.','Les deux électrons, de spins opposés, occupent l\'orbitale liante : c\'est une liaison chimique. Elle libère environ 4,5 eV, alors que la liaison des nucléons dans un noyau se compte en millions d\'électronvolts.','Chacune des 25 nappes est un champ, avec sa couleur : du bas vers le haut, les leptons en bleu-vert et bleu, le photon en rose, W, Z et le Higgs en violet et blanc, les six quarks en vert, les huit gluons en orange. Les nappes les plus vives dominent ici : le champ de l\'électron porte l\'orbitale liante, le champ du photon assure l\'attraction entre noyaux et électrons, et les champs des quarks u et d et des gluons font les protons. Les nappes pâles sont présentes mais en retrait. Le Higgs donne leur masse à l\'électron et aux quarks. W, Z et neutrinos n\'interviennent pas dans une liaison chimique. Les autres quarks et leptons n\'apparaissent que de façon virtuelle.'],
+ keep:['Liaison chimique = orbitale partagée par deux noyaux.','Deux électrons de spins opposés dans l\'orbitale liante.','Chimie : quelques eV. Noyau : quelques MeV, environ 500 000 fois plus.'],
+ lim:'Les noyaux sont dessinés immobiles, alors que les atomes d\'une molécule vibrent. Le nuage montre la forme de l\'orbitale, pas deux électrons que l\'on pourrait suivre : ils sont indiscernables. Chaque nappe a la même forme de vide ; seules les excitations diffèrent, et les couleurs ne correspondent à rien d\'observable.'},
+{t:'La matière : 10²⁹ particules',short:'La matière',lede:'Un corps, c\'est un motif stable sur les champs.',
+ sub:'un corps humain : un motif stable sur les champs',leg:'chaque point ≈ 2×10²⁷ particules',fields:[],
+ txt:['Un corps humain n\'est pas un tas de petites billes. C\'est une région où les champs de l\'électron et des quarks sont excités en très grand nombre, de façon stable. Pour 70 kg, on compte environ 2×10²⁸ électrons, 4×10²⁸ protons et neutrons, et plus de 10²⁹ quarks.','Tous ces électrons sont des excitations du même champ que n\'importe quel électron de l\'univers : ils sont indiscernables. Sous la silhouette, le vide continue de bouillir, et à cette échelle le corps est décohéré : il se comporte de façon classique.','Ici encore, les 25 champs sont là, tracés par 68 lignes en tout (13 pour l\'électron, 9 pour le photon, 2 pour chacun des 23 autres champs). Chacun des 68 points du corps est lié à une de ces lignes : chaque ligne passe par son point, dont elle prend la couleur, et monte et descend avec lui sous la même onde, sans jamais sortir de la hauteur du contour. Électron, photon, quarks u et d et gluons dominent : ils font les atomes, les noyaux et leur cohésion. Le Higgs donne leur masse à l\'électron et aux quarks. Les champs W et Z et les neutrinos agissent à bas bruit : la radioactivité β du potassium 40 de ton corps, environ 4 000 désintégrations par seconde, et le Soleil qui chauffe cette matière. Les quarks s, c, b, t et les leptons μ, τ ne se manifestent que dans les fluctuations du vide, y compris à l\'intérieur du proton.'],
+ keep:['Un corps = un motif stable d\'excitations des champs.','≈ 2×10²⁸ électrons, 4×10²⁸ nucléons, plus de 10²⁹ quarks.','Particules indiscernables : aucune n\'a d\'identité propre.'],
+ lim:'Le corps est dessiné par un contour fixe et 68 points répartis dans tout son volume, chacun lié à l\'une des 68 lignes : même couleur, même oscillation : chacun représente environ 2×10²⁷ particules, pas une particule. Le corps n\'a pas de bord net dans les champs : il se prolonge dans l\'air, et ses atomes s\'échangent sans cesse avec l\'extérieur. Les chiffres sont des ordres de grandeur pour 70 kg. Le contour est figé, comme cristallisé, et seuls les points qu\'il contient oscillent, au rythme des champs de l\'électron et des quarks, sans jamais sortir de la silhouette. Les couleurs des lignes sont une convention, pas une propriété des champs ; leur hauteur est limitée à celle du contour pour la lisibilité.'}
+];
+const NS=STEPS.length;
+function mk(o){return Object.assign({rF:0,rP:0,aScope:0,aPlanes:0,c1r:106,c1g:165,c1b:255,d1r:255,d1g:128,d1b:150,s2:0,s3:0,n3:0,nf:0,pnG:0,s25:0,cmp:0,lk:0,yr2:0.8,z3:1.0,z2:0.55,cy:206,yr:1,vx:0,q:0,at:0,jit:0,sh:0,ea:0,pr:0,pn5:0,pn6:0,pn7:0,pn8:0,pn9:0,pn10:0,pnA:0,pnB:0,pnC:0,pnD:0,pnE:0,n1:0,np:0,nc:0,mo:0,hu:0},o)}
+const dual={s2:1,cy:345,yr:0.8};
+const tri={s25:1,s2:1,s3:0,cy:338,yr:0.5,yr2:0.5,z2:0.216,z3:0.6};
+const cT=c=>({c1r:c[0],c1g:c[1],c1b:c[2]}),dT=c=>({d1r:c[0],d1g:c[1],d1b:c[2]});
+const TG=[null,
+ mk({aScope:1,pr:1}),
+ mk({aPlanes:1,pr:1}),
+ mk(Object.assign({rF:1,aPlanes:1,pr:1,ea:1},cT(LAV))),
+ mk(Object.assign({rP:1,aPlanes:1,pr:1,ea:1},cT(LAV))),
+ mk(Object.assign({rP:1,ea:1,pn5:1},cT(TEAL))),
+ mk(Object.assign({vx:1,ea:1,pn6:1},dual,cT(TEAL),dT(ROSE))),
+ mk(Object.assign({nf:1,pnG:1},cT(TEAL))),
+ mk(Object.assign({q:1,ea:1,pn7:1},dual,cT(GRN),dT(ORG))),
+ mk(Object.assign({q:1,n1:1,ea:1,pnA:1},dual,cT(GRN),dT(ORG))),
+ mk(Object.assign({np:1,ea:1,pnB:1},dual,cT(GRN),dT(ORG))),
+ mk(Object.assign({nc:1,ea:1,pnC:1},dual,cT(GRN),dT(ORG))),
+ mk(Object.assign({at:1,ea:1,pn8:1},dual,cT(TEAL),dT(ROSE))),
+ mk(Object.assign({at:1,jit:1,ea:1,pn9:1},dual,cT(TEAL),dT(ROSE))),
+ mk(Object.assign({mo:1,ea:1,pnD:1},tri,cT(TEAL),dT(ROSE))),
+ mk(Object.assign({hu:1,ea:1,pnE:1},tri,{s25:0,s2:0,lk:1,cmp:0},cT(TEAL),dT(ROSE)))
+];
+let tt=reduce?5:0,playing=!reduce,last=null,step=1;
+let Z=1,zAuto=!reduce,zt=0;
+const S=Object.assign({f1:0.5,f2:0},TG[1]);
+function gauss(){const u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*PI*v)}
+function mkComps(n,k0,k1,a0){const a=[];for(let i=0;i<n;i++){const k=k0+Math.random()*(k1-k0);a.push({k,th:Math.random()*2*PI,w:0.25*k,A:a0/k,ph:Math.random()*2*PI})}return a}
+const comps=mkComps(16,2.4,10,0.16),comps2=mkComps(12,2.0,9,0.15);
+const sig=[1,1/Math.sqrt(2),1/Math.sqrt(3),0.5,1/Math.sqrt(5)];
+const nz=sig.map(s=>[s*gauss(),s*gauss()]);
+const stars=[];for(let i=0;i<80;i++)stars.push({x:Math.random()*LW,y:Math.random()*400+30,r:0.5+Math.random()*0.9,f:Math.random()*1.6,p:Math.random()*6});
+function xcOf(t){return -1.2+((t*0.3)%2.4)}
+function vstate(t){
+const u=(t/8)%1,fin=Math.min(1,u/0.08),fout=Math.min(1,(1-u)/0.08);
+let xe,ae,xp=0,ap=0;
+if(u<0.45){xe=-1+u/0.45;ae=0.24*fin}
+else{const w=(u-0.45)/0.55;xe=w*0.85;ae=(0.24-0.07*Math.min(1,w/0.18))*fout;xp=w*1.3;ap=0.2*Math.min(1,w/0.12)*fout}
+return {u,xe,ae,xp,ap,fl:Math.exp(-Math.pow((u-0.45)/0.035,2))}}
+let V=vstate(0),JX=0,JY=0;
+function vac1(x,y,t){let h=0;for(const c of comps)h+=c.A*Math.sin(c.k*(x*Math.cos(c.th)+y*Math.sin(c.th))-c.w*t+c.ph);return h*(1-0.55*S.rP)}
+function vac2(x,y,t){let h=0;for(const c of comps2)h+=c.A*Math.sin(c.k*(x*Math.cos(c.th)+y*Math.sin(c.th))-c.w*t+c.ph);return h*(1+1.6*S.jit)}
+function qpos(k,t){const a=2*PI*k/3+0.5*t,r=0.24+0.04*Math.sin(2*t+k);return [r*Math.cos(a),r*Math.sin(a)*0.9]}
+const NUCD=[['¹H','hydrogène-1',1,0,'stable'],['²H','deutérium',1,1,'stable'],['³H','tritium',1,2,'radioactif (demi-vie ≈ 12,3 ans)'],['⁴He','hélium-4',2,2,'stable'],['¹²C','carbone-12',6,6,'stable']];
+let Nsel=1,NUCP=[];
+function sepx(t){return 0.42+0.12*Math.sin(1.3*t)}
+function nucList(t){
+const d=NUCD[Nsel-1],Zp=d[2],Nn=d[3],A=Zp+Nn,types=[];let p=Zp,n=Nn;
+while(p+n>0){if(p>0){types.push(0);p--}if(n>0){types.push(1);n--}}
+const BASE=[null,[[0,0]],[[-0.1,0],[0.1,0]],[[-0.1,0.06],[0.1,0.06],[0,-0.1]],[[-0.1,-0.09],[0.1,-0.09],[-0.1,0.09],[0.1,0.09]]];
+const rot=A>=3?0.25*t:0,cr=Math.cos(rot),sr=Math.sin(rot),out=[];
+for(let i=0;i<A;i++){const b=A<=4?BASE[A][i]:[0.075*Math.sqrt(i+0.5)*Math.cos(i*2.4),0.075*Math.sqrt(i+0.5)*Math.sin(i*2.4)];
+out.push([b[0]*cr-b[1]*sr+0.012*Math.sin(3.1*t+i*1.7),b[0]*sr+b[1]*cr+0.012*Math.cos(2.7*t+i*2.3),types[i]])}
+return out}
+function exc1(x,y,t){
+let h=0;
+if(S.rF>0.001)h+=S.rF*0.09*Math.cos(4.0*x-1.0*t+0.8);
+if(S.rP>0.001){const xc=xcOf(t),wn=Math.sin(PI*(xc+1.2)/2.4),dx=x-xc;h+=S.rP*0.26*wn*Math.exp(-(dx*dx/0.08+y*y/0.5))*Math.cos(7*dx);}
+if(S.vx>0.001){const dx=x-V.xe;h+=S.vx*V.ae*Math.exp(-(dx*dx/0.08+y*y/0.5))*Math.cos(7*dx);}
+if(S.q>0.001){for(let k=0;k<3;k++){const p=qpos(k,t),dx=x-p[0],dy=y-p[1];h+=S.q*0.11*Math.exp(-(dx*dx+dy*dy)/0.02)}}
+if(S.np>0.001){for(let c=0;c<2;c++){const cx=(c?1:-1)*sepx(t);for(let k=0;k<3;k++){const a=2*PI*k/3+0.8*t+c,dx=x-(cx+0.07*Math.cos(a)),dy=y-0.07*Math.sin(a);h+=S.np*0.09*Math.exp(-(dx*dx+dy*dy)/0.008)}}}
+if(S.nc>0.001){for(const q of NUCP){const dx=x-q[0],dy=y-q[1];h+=S.nc*0.12*Math.exp(-(dx*dx+dy*dy)/0.012)}}
+if(S.at>0.001){const dx=x-JX,dy=y-JY;h+=S.at*0.30*Math.exp(-(dx*dx+dy*dy)/0.135)*Math.cos(1.2*t)}
+if(S.mo>0.001){const a=(x+0.23)*(x+0.23)+y*y,b=(x-0.23)*(x-0.23)+y*y;h+=S.mo*0.16*Math.cos(1.2*t)*(Math.exp(-a/0.1)+Math.exp(-b/0.1)+0.8*Math.exp(-(x*x/0.08+y*y/0.06)))}
+if(S.sh>0.001){const r=Math.hypot(x,y);h+=S.sh*(0.30*S.f1*Math.exp(-r*r/0.08)+0.20*S.f2*Math.exp(-(r-0.62)*(r-0.62)/0.034))*(0.88+0.12*Math.cos(1.1*t))}
+return h}
+function exc2(x,y,t){
+let h=0;
+if(S.vx>0.001){const dx=x-V.xp;h+=S.vx*V.ap*Math.exp(-(dx*dx/0.0392+y*y/0.405))*Math.cos(10*dx)}
+if(S.q>0.001){const r2=x*x+y*y;h+=S.q*0.15*Math.exp(-r2/0.18)*(0.75+0.25*Math.sin(3*t))}
+if(S.np>0.001){for(let c=0;c<2;c++){const dx=x-(c?1:-1)*sepx(t);h+=S.np*0.1*Math.exp(-(dx*dx+y*y)/0.05)*(0.75+0.25*Math.sin(3*t+c))}const xq=sepx(t)*Math.sin(1.6*t),dq=x-xq;h+=S.np*0.17*Math.exp(-(dq*dq/0.012+y*y/0.04))}
+if(S.nc>0.001){const R=0.12+0.045*Math.sqrt(NUCP.length||1);h+=S.nc*0.14*Math.exp(-(x*x+y*y)/(2*R*R))*(0.75+0.25*Math.sin(3*t))}
+if(S.mo>0.001){for(const sx of [-0.23,0.23]){const r=Math.hypot(x-sx,y);for(let k=0;k<2;k++){const vr=((t*0.45+0.5*k)%1)*0.9,fd=1-vr/0.9;h+=S.mo*0.10*fd*Math.exp(-(r-vr)*(r-vr)/0.0098)}}}
+if(S.at>0.001){const r=Math.hypot(x,y);for(let k=0;k<2;k++){const vr=((t*0.45+0.5*k)%1)*1.3,fd=1-vr/1.3;h+=S.at*0.12*fd*Math.exp(-(r-vr)*(r-vr)/0.0098)}}
+return h}
+const comps3=mkComps(10,2.2,9,0.13);
+function vac3(x,y,t){let h=0;for(const c of comps3)h+=c.A*Math.sin(c.k*(x*Math.cos(c.th)+y*Math.sin(c.th))-c.w*t+c.ph);return h}
+function exc3(x,y,t){let h=0;if(S.mo>0.001){for(const sx of [-0.23,0.23]){const dx=x-sx;h+=S.mo*0.13*Math.exp(-(dx*dx+y*y)/0.012)*(0.8+0.2*Math.sin(3*t))}}return h}
+function h3(x,y,t){return vac3(x,y,t)+exc3(x,y,t)}
+function h1(x,y,t){return vac1(x,y,t)+exc1(x,y,t)}
+function h2(x,y,t){return vac2(x,y,t)+exc2(x,y,t)}
+let CYv=206;
+function cam(t){return [0.30*Math.sin(t*0.4),0.42-0.17*S.s2-0.05*S.s25+0.04*Math.sin(t*0.4+1)]}
+function proj(x,y,z,psi,al){
+const xr=x*Math.cos(psi)-y*Math.sin(psi),yr=x*Math.sin(psi)+y*Math.cos(psi);
+const d=DIST+yr*Math.cos(al)-z*Math.sin(al),up=yr*Math.sin(al)+z*Math.cos(al),s=FOC/d;
+let py=CYv-up*s;
+if(S.cmp>0.001){const dd=(py-225)*(1-0.22*S.cmp),p2=225+94*Math.tanh(dd/94);py+=S.cmp*(p2-py)}
+return [CX0+xr*s,py,s/(FOC/DIST)]}
+function fit(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*dpr*LH/LW);ctx.setTransform(cv.width/LW,0,0,cv.width/LW,0,0)}
+const NR=13,NX=52,NR2=9;
+function lerp(a,b,t){return a+(b-a)*t}
+function rgba(c,a){return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`}
+function grad(c,al){const g=ctx.createLinearGradient(40,0,900,0);g.addColorStop(0,rgba(c,0));g.addColorStop(0.12,rgba(c,al));g.addColorStop(0.88,rgba(c,al));g.addColorStop(1,rgba(c,0));return g}
+function text(s,x,y,font,col,al,ls){ctx.save();ctx.globalAlpha=al==null?1:al;ctx.font=font;ctx.fillStyle=col;ctx.textAlign=ls&&ls.a?ls.a:'center';if('letterSpacing' in ctx)ctx.letterSpacing=(ls&&ls.ls)||'0px';ctx.fillText(s,x,y);ctx.restore()}
+function sheet(n,y0,y1,z0,col,al,hf,lw0,oddA){
+const col2=[col[0]+(255-col[0])*0.25,col[1]+(255-col[1])*0.25,col[2]+(255-col[2])*0.25];
+const g1=grad(col,0.95),g2=grad(col2,0.9),[psi,al_]=cam(tt);
+ctx.save();ctx.shadowColor=rgba(col,0.55);ctx.shadowBlur=7;ctx.lineJoin='round';ctx.lineCap='round';
+for(let j=n-1;j>=0;j--){
+const y=y0+(y1-y0)*j/(n-1),near=1-j/(n-1);
+ctx.beginPath();
+for(let i=0;i<NX;i++){const x=-1.05+2.1*i/(NX-1);const p=proj(x,y,hf(x,y,tt)+z0,psi,al_);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+ctx.strokeStyle=(j%2===0)?g1:g2;ctx.lineWidth=lw0+1.3*near;ctx.globalAlpha=al*(0.35+0.6*near)*((j%2&&oddA!=null)?oddA:1);ctx.stroke();
+}
+ctx.restore();ctx.globalAlpha=1}
+function glow(n,y0,y1,z0,ef,a,start){
+if(a<0.02)return;
+const [psi,al]=cam(tt);
+ctx.save();ctx.shadowColor='rgba(255,210,74,.7)';ctx.shadowBlur=6;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#ffd24a';
+for(let j=start;j>=0;j-=2){
+const y=y0+(y1-y0)*j/(n-1),near=1-j/(n-1),P=[],W=[];
+for(let i=0;i<NX;i++){const x=-1.05+2.1*i/(NX-1),e=ef(x,y,tt);P.push(proj(x,y,e+z0+0.1,psi,al));W.push(Math.min(1,Math.abs(e)/0.05))}
+ctx.lineWidth=0.9+1.4*near;
+for(let b=0;b<3;b++){
+ctx.beginPath();let any=false;
+for(let i=0;i<NX-1;i++){const w=(W[i]+W[i+1])/2;if(w<0.12)continue;const bk=Math.min(2,Math.floor(w*3));if(bk!==b)continue;ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[i+1][0],P[i+1][1]);any=true}
+if(any){ctx.globalAlpha=a*(0.45+0.5*near)*(b+1)/3;ctx.stroke()}}
+}
+ctx.restore();ctx.globalAlpha=1}
+function dot(p,r,col,al){const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3);g.addColorStop(0,rgba(col,0.75*al));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r*3,0,2*PI);ctx.fill();ctx.fillStyle=rgba(col,al);ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*PI);ctx.fill()}
+function wavy(x0,y0,x1,y1,amp,wl,ph){
+const L=Math.hypot(x1-x0,y1-y0),n=Math.max(8,Math.round(L/2)),ux=(x1-x0)/L,uy=(y1-y0)/L;
+ctx.beginPath();for(let i=0;i<=n;i++){const d=L*i/n,off=amp*Math.sin(2*PI*d/wl-ph),x=x0+ux*d-uy*off,y=y0+uy*d+ux*off;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+function arrow(cx,cy,dir,col,len){len=len||22;ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.lineCap='round';const y0=cy+dir*len/2,y1=cy-dir*len/2;ctx.beginPath();ctx.moveTo(cx,y0);ctx.lineTo(cx,y1);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,y1-dir*1);ctx.lineTo(cx-4.5,y1+dir*7);ctx.lineTo(cx+4.5,y1+dir*7);ctx.closePath();ctx.fill();ctx.restore()}
+const HP=[];
+// silhouette : union de segments effilés (rayon r0 -> r1), symétrique gauche/droite
+const BODY=[
+[0,-92,4.6,0,-84,5.4],          // cou
+[-23,-81,6.5,23,-81,6.5],        // ligne des épaules
+[0,-80,19,0,-52,16.5],           // poitrine
+[0,-52,16.5,0,-30,13.5],         // taille
+[0,-30,13.5,0,-6,17.5],          // bassin
+[0,-6,17.5,0,6,16.5],
+[28,-79,6.4,34,-50,5.2],         // bras
+[34,-50,5.2,39,-22,4],           // avant-bras
+[39,-22,4,41,-8,3.2],            // main
+[10,4,11,11.5,50,7.8],           // cuisse
+[11.5,50,7.8,10.5,66,6.2],       // genou
+[10.5,66,6.2,10,104,4.1],        // mollet
+[10,104,4.1,10.5,116,4.2],       // cheville
+[10.5,118,4.2,17,123,4.4]        // pied
+];
+const ZS=[1,1.7,1.6,1.5,1.4,1.4,1,1,1.1,1.1,1,1,1,0.5];   // épaisseur : z est écrasé de ce facteur (torse plus plat que large)
+const SEG=[];BODY.forEach((q,i)=>{const zs=ZS[i];SEG.push([q[0],q[1],q[2],q[3],q[4],q[5],zs]);if(q[0]!==0||q[3]!==0)SEG.push([-q[0],q[1],q[2],-q[3],q[4],q[5],zs])});
+function inSeg(x,y,z,q){const dx=q[3]-q[0],dy=q[4]-q[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((x-q[0])*dx+(y-q[1])*dy)/L)):0,r=q[2]+(q[5]-q[2])*t,ex=x-(q[0]+dx*t),ey=y-(q[1]+dy*t),ez=z*q[6];return ex*ex+ey*ey+ez*ez<=r*r}
+function inH(x,y,z){if(x*x/132+(y+111)*(y+111)/225+z*z/160<=1)return true;for(const q of SEG)if(inSeg(x,y,z,q))return true;return false}
+(function(){let md=15,tries=0;while(HP.length<68){const x=-50+100*Math.random(),y=-130+260*Math.random(),z=-22+44*Math.random();tries++;if(tries>4000){md*=0.9;tries=0}
+if(!inH(x,y,z))continue;let ok=true;for(const q of HP){const dx=q.x-x,dy=q.y-y,dz=(q.z-z)*1.5;if(dx*dx+dy*dy+dz*dz<md*md){ok=false;break}}
+if(ok)HP.push({x,y,z,ph:Math.random()*6.3})}HP.sort((u,v)=>v.y-u.y)})();
+let HRMS=null,HC=null,LN=[],HYT=0,HYB=0;
+function hContour(sc,sy){
+const yaw=0.4,cs=Math.cos(yaw),sn=Math.sin(yaw),pit=0.15,cp=Math.cos(pit),sp=Math.sin(pit),C=1.6,occ=new Set(),key=(i,j)=>i*4096+j;
+for(let ix=-50;ix<=50;ix+=0.8)for(let iy=-130;iy<=130;iy+=0.8)for(let iz=-22;iz<=22;iz+=2){const x=ix,y=iy,z=iz;if(!inH(x,y,z))continue;
+const X=sc*x,Y=sy*y,Z=sc*z,x1=X*cs-Z*sn,z1=X*sn+Z*cs,y1=Y*cp-z1*sp,z2=Y*sp+z1*cp,k=520/(520-z2);occ.add(key(Math.round(x1*k/C)+1000,Math.round(y1*k/C)+1000))}
+HC=[];HYT=1e9;HYB=-1e9;for(const kk of occ){const i=Math.floor(kk/4096),j=kk%4096;if(!occ.has(key(i+1,j))||!occ.has(key(i-1,j))||!occ.has(key(i,j+1))||!occ.has(key(i,j-1))){const dy=(j-1000)*C;HC.push([(i-1000)*C,dy]);if(dy<HYT)HYT=dy;if(dy>HYB)HYB=dy}}}
+function hInit(){
+// marge de déplacement vertical de chaque point : il reste dans le contour du corps
+for(const q of HP){let am=0;for(const d of [8,6,4.5,3,2,1.2,0.6]){if(inH(q.x,q.y+d,q.z)&&inH(q.x,q.y-d,q.z)){am=d;break}}q.am=am}
+// les 68 lignes : 13 électron, 10 leptons, 9 photon, 36 autres, du bas vers le haut ; chacune est liée à un point du corps
+const add=(col,fn,y,z)=>{let a=0;for(let i=0;i<40;i++){const x=(Math.random()-0.5)*1.6,v=fn(x,0);a+=v*v}LN.push({col,fn,y,z,rms:Math.sqrt(a/40)||1})};
+const thinRows=k=>{const f=F25[k];for(const y of [-0.42,0.42])add(f.c,(x,t)=>{let h=0;for(const q of f.cm)h+=q.A*Math.sin(q.k*(x*Math.cos(q.th)+y*Math.sin(q.th))-q.w*t+q.ph);return h},y,k*ZD)};
+for(let j=0;j<13;j++){const y=-0.5+j/12;add(TEAL,(x,t)=>vac1(x,y,t),y,0)}
+for(let k=1;k<=5;k++)thinRows(k);
+for(let j=0;j<9;j++){const y=-0.5+j/8;add(ROSE,(x,t)=>vac2(x,y,t),y,0.216)}
+for(let k=7;k<=24;k++)thinRows(k);
+HP.forEach((q,i)=>{q.li=i;q.col=LN[i].col;});HRMS=1}
+function human(cx,cy,sc,a,sy){sy=sy||sc;
+if(!HRMS)hInit();if(!HC)hContour(sc,sy);
+const yaw=0.4,cs=Math.cos(yaw),sn=Math.sin(yaw),pit=0.15,cp=Math.cos(pit),sp=Math.sin(pit);
+ctx.save();
+// sol : ellipse sous les pieds, pour poser le corps dans l'espace
+ctx.globalAlpha=a*0.45;ctx.strokeStyle='#4a5a96';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.ellipse(cx,cy+sy*126*cp,sc*62,sc*62*sp+4,0,0,2*PI);ctx.stroke();ctx.setLineDash([]);
+ctx.globalAlpha=a*0.8;ctx.fillStyle='#a9b8f5';for(const c of HC)ctx.fillRect(cx+c[0]-0.7,cy+c[1]-0.7,1.4,1.4);
+// pour chaque point : position d'équilibre à l'écran, puis une ligne qui passe par le point
+const yT=cy+HYT+3,yB=cy+HYB-3,XW=290,PW=95,PR=[];
+for(const q of HP){const X=sc*q.x,Z=sc*q.z,Y=sy*q.y,x1=X*cs-Z*sn,z1=X*sn+Z*cs,y1=Y*cp-z1*sp,z2=Y*sp+z1*cp,k=520/(520-z2);
+q.sx=cx+x1*k;q.sy=cy+y1*k;q.dep=0.5+0.5*Math.max(-1,Math.min(1,z2/60));q.hr=Math.max(0,Math.min(q.sy-yT,yB-q.sy));q.ps=Math.min(q.am*sy*0.9,q.hr)}
+// déplacement vertical de la ligne i en x : faible au niveau du point, plus ample ailleurs, toujours dans la hauteur du contour
+const dispAt=(q,x)=>{const L=LN[q.li],h=L.fn((x-cx)/275,tt),v=Math.tanh(h/(2*L.rms)),u=Math.min(1,Math.abs(x-q.sx)/PW),e=u*u*(3-2*u);return (q.ps+(Math.min(q.hr*0.95,24)-q.ps)*e)*v};
+ctx.lineJoin='round';ctx.lineWidth=1.15;
+for(const q of HP){ctx.strokeStyle=rgba(q.col,1);ctx.globalAlpha=a*0.62;ctx.beginPath();
+for(let n=0;n<=48;n++){const x=cx-XW+2*XW*n/48,y=q.sy-dispAt(q,x);n?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+for(const q of HP){const d=dispAt(q,q.sx),y=q.sy-d;
+ctx.globalAlpha=Math.min(1,a*(0.8+0.2*q.dep));ctx.fillStyle=rgba(q.col,1);
+const r=(3.2+1.8*q.dep)/2*1.15;ctx.beginPath();ctx.arc(q.sx,y,r,0,6.2832);ctx.fill();
+ctx.globalAlpha=a*0.9;ctx.strokeStyle='#0a0f26';ctx.lineWidth=0.8;ctx.stroke()}
+ctx.restore()}
+
+// ---- les 25 champs du Modèle standard (étape 7)
+const IX=[['aucune','vide'],['électromagnétique','photon'],['forte','gluons'],['faible','W et Z'],['Higgs','masse']];
+let Isel=reduce?2:1,Iauto=!reduce;const IXA=[1,0,0,0,0];
+const FQ=[GRN,GRN,GRN,GRN,GRN,GRN],FL=TEAL,FN=[150,175,230];
+const FN_=[];
+(function(){const L=[['u','c','t'],['d','s','b'],['e','μ','τ'],['νe','νμ','ντ']];
+for(let r=0;r<4;r++)for(let c=0;c<3;c++)FN_.push({x:100+72*c,y:165+62*r,n:L[r][c],col:r<2?GRN:r===2?TEAL:FN,r,c,tag:'f'});
+FN_.push({x:545,y:165,n:'γ',col:ROSE,tag:'g',big:1},{x:625,y:165,n:'Z',col:LAV,tag:'g',big:1},{x:705,y:165,n:'W⁺',col:LAV,tag:'g',big:1},{x:785,y:165,n:'W⁻',col:LAV,tag:'g',big:1});
+for(let k=0;k<8;k++){const a=2*PI*k/8+0.4;FN_.push({x:665+40*Math.cos(a),y:277+40*Math.sin(a),n:'',col:ORG,tag:'gl',r0:9})}
+FN_.push({x:665,y:360,n:'H',col:[200,206,255],tag:'h',big:1})})();
+const GC={x:665,y:277};
+// qui est concerné par quelle interaction (indices dans FN_)
+const INV=[
+ null,
+ new Set([0,1,2,3,4,5,6,7,8,12,14,15]),
+ new Set([0,1,2,3,4,5,16,17,18,19,20,21,22,23]),
+ new Set([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]),
+ new Set([0,1,2,3,4,5,6,7,8,13,14,15,24])];
+function nodeCol(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
+function link(i,j,col,a,k){
+const A=i==='gc'?GC:FN_[i],B=j==='gc'?GC:FN_[j];
+if(a<0.02)return;
+ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=nodeCol(col,1);ctx.lineWidth=1.3;
+wavy(A.x,A.y,B.x,B.y,2.6,13,tt*5+k);
+const u=((tt*0.45+k*0.17)%1),x=lerp(A.x,B.x,u),y=lerp(A.y,B.y,u);
+ctx.globalAlpha=Math.min(1,a*1.3);ctx.fillStyle='#ffd24a';ctx.shadowColor='rgba(255,210,74,.9)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,2.6,0,2*PI);ctx.fill();
+ctx.restore()}
+function fields25(){
+ctx.save();const A=S.nf;
+// titres des blocs
+ctx.globalAlpha=A;
+tx('MATIÈRE · 12 champs',100,118,'700 12px Manrope,sans-serif','#9fe38a');
+tx('I',100,142,'600 11px Manrope,sans-serif','#8f9ad0','center');tx('II',172,142,'600 11px Manrope,sans-serif','#8f9ad0','center');tx('III',244,142,'600 11px Manrope,sans-serif','#8f9ad0','center');
+tx('3 générations',275,118,'500 11px Manrope,sans-serif','#8f9ad0');
+tx('FORCES · 12 champs',545,118,'700 12px Manrope,sans-serif','#ff8096');
+tx('1 + 3 + 8 gluons',545,134,'500 11px Manrope,sans-serif','#8f9ad0');
+tx('gluons × 8',665,332,'600 11px Manrope,sans-serif','#ffb35e','center');
+tx('HIGGS · 1 champ',665,398,'700 12px Manrope,sans-serif','#c8ceff','center');
+// couplages actifs
+const ex=IXA;
+// EM
+if(ex[1]>0.02){for(const i of [0,1,2,3,4,5,6,7,8,14,15])link(12,i,ROSE,A*ex[1]*0.6,i)}
+// forte
+if(ex[2]>0.02){for(let i=0;i<6;i++)link('gc',i,ORG,A*ex[2]*0.6,i);
+ctx.save();ctx.globalAlpha=A*ex[2]*0.8;ctx.strokeStyle='#ffb35e';ctx.lineWidth=1.6;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(GC.x,GC.y,52,0,2*PI);ctx.stroke();ctx.restore()}
+// faible
+if(ex[3]>0.02){for(let i=0;i<12;i++)link(13,i,LAV,A*ex[3]*0.4,i);
+for(let c=0;c<3;c++){for(const r0 of [0,2]){const a=FN_[r0*3+c],b=FN_[(r0+1)*3+c];ctx.save();ctx.globalAlpha=A*ex[3]*0.9;ctx.strokeStyle='#c9c4ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x-20,a.y+8);ctx.quadraticCurveTo(a.x-34,(a.y+b.y)/2,b.x-20,b.y-8);ctx.stroke();ctx.restore()}}
+link(14,15,LAV,A*ex[3]*0.7,1);link(14,13,LAV,A*ex[3]*0.7,2);link(15,13,LAV,A*ex[3]*0.7,3);link(12,14,ROSE,A*ex[3]*0.6,4);link(12,15,ROSE,A*ex[3]*0.6,5)}
+// Higgs
+if(ex[4]>0.02){for(const i of [0,1,2,3,4,5,6,7,8,13,14,15])link(24,i,[200,206,255],A*ex[4]*0.5,i);
+ctx.save();ctx.globalAlpha=A*ex[4]*0.8;ctx.strokeStyle='#c8ceff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(FN_[24].x+30,FN_[24].y-4,13,0.3,2*PI-0.3);ctx.stroke();ctx.restore()}
+// nœuds
+const ix=IXA.reduce((a,v,k)=>a+(k>0?v:0),0);
+FN_.forEach((q,i)=>{
+let inv=0;for(let k=1;k<5;k++)if(INV[k].has(i))inv+=IXA[k];inv=Math.min(1,inv);
+const dim=1-0.72*ix*(1-inv),R=(q.r0||(q.big?19:17))*(1+0.05*Math.sin(tt*2+i*1.7));
+const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,R*(1.9+inv));
+g.addColorStop(0,nodeCol(q.col,0.5*dim+0.35*inv));g.addColorStop(1,nodeCol(q.col,0));
+ctx.globalAlpha=A*dim;ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,R*(1.9+inv),0,2*PI);ctx.fill();
+ctx.fillStyle=nodeCol(q.col,0.22);ctx.strokeStyle=nodeCol(q.col,0.9);ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(q.x,q.y,R,0,2*PI);ctx.fill();ctx.stroke();
+if(q.n)tx(q.n,q.x,q.y+(q.n.length>1&&q.tag==='f'?4:5),(q.n.length>1&&q.tag==='f'?'700 12px':'700 15px')+' Manrope,sans-serif','#f4f6ff','center')});
+ctx.restore()}
+const IXT=[
+ ['aucune : les 25 champs dans leur état de vide',['chaque champ fluctue seul, sans couplage','moyenne nulle, bruit non nul'],['12 matière · 12 force · 1 Higgs','une particule = un quantum de l\'un d\'eux']],
+ ['électromagnétique : médiateur, le photon',['le photon se couple à toute charge électrique','couplage α ≈ 1/137'],['concernés : 9 fermions chargés, W⁺ et W⁻','pas de couplage direct : neutrinos, gluons, Z, Higgs']],
+ ['forte : médiateurs, les 8 gluons',['les gluons se couplent à la charge de couleur','concernés : les 6 champs de quarks'],['les gluons se couplent aussi entre eux','pas de couleur : leptons, photon, W, Z, Higgs']],
+ ['faible : médiateurs, W⁺, W⁻ et Z',['W change la saveur : u ↔ d, e ↔ νe…','Z se couple à tous les fermions'],['seule interaction qui touche les neutrinos','portée très courte : de l\'ordre de 10⁻¹⁸ m']],
+ ['Higgs : champ scalaire, spin 0',['se couple aux champs massifs :','9 fermions, W⁺, W⁻, Z, et lui-même'],['photon et gluons : pas de couplage, sans masse','neutrinos : sans masse dans la version minimale']]];
+function panelG(){
+ctx.save();ctx.globalAlpha=S.pnG;
+let k=0,m=0;IXA.forEach((v,i)=>{if(v>m){m=v;k=i}});
+const d=IXT[k];
+tx('interaction '+d[0],60,PB+4,'700 13px Manrope,sans-serif','#ffd24a');
+d[1].forEach((l,i)=>tx(l,60,PC-8+i*22,'500 13px Manrope,sans-serif','#e9ecff'));
+d[2].forEach((l,i)=>tx(l,500,PC-8+i*22,'500 13px Manrope,sans-serif','#aab4e8'));
+ctx.restore()}
+
+
+// ---- 25 nappes (étapes 14 et 15) : une par champ, de la plus basse à la plus haute
+const F25=[
+ {c:[92,214,190],d:1},{c:[64,190,230]},{c:[86,150,250]},{c:[130,150,230]},{c:[160,140,235]},{c:[190,150,225]},
+ {c:[255,128,150],d:1},{c:[200,130,255]},{c:[225,120,230]},{c:[175,110,250]},{c:[235,236,255]},
+ {c:[160,225,90]},{c:[190,230,100]},{c:[100,215,140]},{c:[70,200,110]},{c:[128,222,106],d:1},{c:[150,235,150],d:1},
+ {c:[255,160,90],d:1},{c:[255,130,70],d:1},{c:[255,190,80],d:1},{c:[255,100,80],d:1},{c:[255,215,110],d:1},{c:[240,140,50],d:1},{c:[255,175,120],d:1},{c:[230,110,60],d:1}];
+F25.forEach((f,k)=>{f.k=k;f.cm=mkComps(7,2.2,9,0.12);f.nuc=k>=15});
+const ZD=0.036,NT=2;
+function thin(f){
+const al=S.s25*(f.d?0.72:0.32);if(al<0.02)return;
+const c=f.c,[psi,al_]=cam(tt),z0=f.k*ZD,y0=-0.42,y1=0.42;
+const hf=(x,y,t)=>{let h=0;for(const q of f.cm)h+=q.A*Math.sin(q.k*(x*Math.cos(q.th)+y*Math.sin(q.th))-q.w*t+q.ph);if(f.nuc)h+=exc3(x,y,t);return h};
+ctx.save();ctx.lineJoin='round';ctx.strokeStyle=rgba(c,1);
+if(f.d){ctx.shadowColor=rgba(c,0.5);ctx.shadowBlur=4}
+for(let j=NT-1;j>=0;j--){
+const y=y0+(y1-y0)*j/(NT-1),near=1-j/(NT-1);
+ctx.beginPath();
+for(let i=0;i<34;i++){const x=-1.05+2.1*i/33;const p=proj(x,y,hf(x,y,tt)+z0,psi,al_);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+ctx.lineWidth=0.6+0.9*near;ctx.globalAlpha=al*(0.35+0.65*near);ctx.stroke()}
+ctx.restore();ctx.globalAlpha=1}
+function thinRange(a,b){if(S.s25<0.02)return;for(let k=b;k>=a;k--)thin(F25[k])}
+function draw(){
+ctx.clearRect(0,0,LW,LH);
+CYv=S.cy;
+let g=ctx.createLinearGradient(0,0,0,LH);g.addColorStop(0,'#0d1a3d');g.addColorStop(1,'#090e22');ctx.fillStyle=g;ctx.fillRect(0,0,LW,LH);
+g=ctx.createRadialGradient(470,230,10,470,230,420);g.addColorStop(0,'rgba(58,98,216,.28)');g.addColorStop(1,'rgba(58,98,216,0)');ctx.fillStyle=g;ctx.fillRect(0,0,LW,LH);
+const [psi,al]=cam(tt);
+for(const s of stars){ctx.globalAlpha=0.25+0.6*(0.5+0.5*Math.sin(tt*0.9+s.p));ctx.fillStyle='#bcd0ff';ctx.beginPath();ctx.arc(s.x-psi/0.3*14*s.f,s.y,s.r,0,2*PI);ctx.fill()}
+ctx.globalAlpha=1;
+V=vstate(tt);if(S.nc>0.001)NUCP=nucList(tt);JX=0.05*S.jit*(Math.sin(1.7*tt)+0.6*Math.sin(3.1*tt+1));JY=0.05*S.jit*(Math.cos(1.3*tt)+0.6*Math.sin(2.7*tt+2));
+const col1=[S.c1r,S.c1g,S.c1b],col2=[S.d1r,S.d1g,S.d1b],yr=S.yr;
+const yr2=S.yr2;
+thinRange(7,24);
+if(S.s2>0.02)sheet(NR2,-yr2,yr2,S.z2,col2,S.s2*0.9,h2,0.5,null);
+thinRange(1,5);
+if(S.lk<0.98)sheet(NR,-yr,yr,0,col1,0.95*(1-0.5*S.hu-0.78*S.nf)*(1-S.lk),h1,0.6,1-0.65*S.s2);
+glow(NR,-yr,yr,0,exc1,S.ea,NR-3);
+if(S.s3>0.02)glow(NR2,-yr2,yr2,S.z3,exc3,S.ea*S.s3,NR2-3);
+if(S.s2>0.02)glow(NR2,-yr2,yr2,S.z2,exc2,S.ea*S.s2,NR2-3);
+// légende des nappes
+const F=STEPS[step-1].fields;
+F.forEach((f,i)=>{const y=96+i*20;ctx.save();ctx.strokeStyle=rgba(f[1],1);ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(40,y-4);ctx.lineTo(62,y-4);ctx.stroke();ctx.restore();text(f[0],70,y,'600 12.5px Manrope,sans-serif',rgba(f[1],1),1,{a:'left'})});
+// paquet de l'étape 4 et 5 : halo
+if(S.rP>0.02){const xc=xcOf(tt),wn=Math.sin(PI*(xc+1.2)/2.4),hp=h1(xc,0,tt);const p=proj(xc,0,hp,psi,al);const r=44*p[2];
+const rg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);rg.addColorStop(0,`rgba(255,226,160,${0.75*S.rP*wn})`);rg.addColorStop(1,'rgba(255,226,160,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*PI);ctx.fill()}
+// sonde
+if(S.pr>0.02){
+const a0=proj(XP,YP,0,psi,al),b0=proj(XP,YP,h1(XP,YP,tt),psi,al);
+ctx.save();ctx.globalAlpha=S.pr;ctx.strokeStyle='#e8b04a';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a0[0],a0[1]);ctx.lineTo(b0[0],b0[1]);ctx.stroke();
+ctx.setLineDash([3,3]);ctx.globalAlpha=0.8*S.pr;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(a0[0],a0[1],14*a0[2],5*a0[2],0,0,2*PI);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=S.pr;
+const hg=ctx.createRadialGradient(b0[0],b0[1],0,b0[0],b0[1],13);hg.addColorStop(0,'rgba(255,207,112,.7)');hg.addColorStop(1,'rgba(255,207,112,0)');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(b0[0],b0[1],13,0,2*PI);ctx.fill();
+ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(b0[0],b0[1],4,0,2*PI);ctx.fill();ctx.restore()}
+// vertex : lien entre les deux nappes
+if(S.vx>0.02){
+const p1=proj(0,0,h1(0,0,tt),psi,al),p2=proj(0,0,h2(0,0,tt)+S.z2,psi,al);
+ctx.save();ctx.strokeStyle='#ffd24a';ctx.setLineDash([4,4]);ctx.lineWidth=1.2+1.6*V.fl;ctx.globalAlpha=S.vx*(0.25+0.75*V.fl);ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();ctx.setLineDash([]);
+dot(p1,3+3*V.fl,[255,226,140],S.vx*(0.5+0.5*V.fl));
+ctx.restore();
+text('couplage e',p1[0]+10,(p1[1]+p2[1])/2,'600 12px Manrope,sans-serif','#ffd24a',S.vx*(0.35+0.65*V.fl),{a:'left'})}
+// proton : trois quarks
+if(S.q>0.02){
+const qc=[[255,100,100],[110,230,120],[110,150,255]],P=[0,1,2].map(k=>{const q=qpos(k,tt);return proj(q[0],q[1],h1(q[0],q[1],tt)+0.04,psi,al)});
+ctx.save();ctx.lineCap='round';ctx.strokeStyle='#ffb35e';ctx.shadowColor='rgba(255,170,80,.7)';ctx.shadowBlur=6;
+for(const [a,b] of [[0,1],[1,2],[2,0]]){
+const qa=qpos(a,tt),qb=qpos(b,tt);ctx.beginPath();
+for(let i=0;i<=18;i++){const u=i/18,x=lerp(qa[0],qb[0],u),y=lerp(qa[1],qb[1],u),z=h1(x,y,tt)+0.06+0.035*Math.sin(16*u-6*tt)*Math.sin(PI*u);const p=proj(x,y,z,psi,al);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+ctx.lineWidth=1.8;ctx.globalAlpha=S.q*0.9;ctx.stroke()}
+ctx.restore();
+const FP=['u','u','d'],FN=['u','d','d'];
+P.forEach((p,k)=>{dot(p,4.2,[255,226,140],S.q);ctx.save();ctx.globalAlpha=S.q;ctx.strokeStyle=rgba(qc[k],1);ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],8,0,2*PI);ctx.stroke();ctx.restore();
+text(FP[k],p[0]+13,p[1]-9,'700 13px Manrope,sans-serif','#ffffff',S.q*(1-S.n1),{a:'left'});text(FN[k],p[0]+13,p[1]-9,'700 13px Manrope,sans-serif','#ffffff',S.q*S.n1,{a:'left'})});
+const pl=proj(0,-0.55,h1(0,-0.55,tt),psi,al);text('proton',pl[0],pl[1]+22,'600 12.5px Manrope,sans-serif','#ffa593',S.q*(1-S.n1));text('neutron',pl[0],pl[1]+22,'600 12.5px Manrope,sans-serif','#b8c4e0',S.q*S.n1)}
+if(S.np>0.02){
+const qc=[[255,100,100],[110,230,120],[110,150,255]];
+for(let c=0;c<2;c++){
+const cx=(c?1:-1)*sepx(tt);
+for(let k=0;k<3;k++){const a=2*PI*k/3+0.8*tt+c,qx=cx+0.07*Math.cos(a),qy=0.07*Math.sin(a),p=proj(qx,qy,h1(qx,qy,tt)+0.04,psi,al);dot(p,3.2,[255,226,140],S.np);ctx.save();ctx.globalAlpha=S.np;ctx.strokeStyle=rgba(qc[k],1);ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p[0],p[1],6,0,2*PI);ctx.stroke();ctx.restore()}
+const pl=proj(cx,-0.32,h1(cx,-0.32,tt),psi,al);text(c?'neutron':'proton',pl[0],pl[1]+20,'600 12.5px Manrope,sans-serif',c?'#b8c4e0':'#ffa593',S.np)}}
+if(S.nc>0.02){
+const P=NUCP.map(q=>proj(q[0],q[1],h1(q[0],q[1],tt)+0.05,psi,al));
+if(NUCP.length<=4){ctx.save();ctx.strokeStyle='#ffb35e';ctx.lineWidth=1.4;ctx.globalAlpha=S.nc*0.6;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){ctx.beginPath();ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[j][0],P[j][1]);ctx.stroke()}ctx.restore()}
+P.forEach((p,i)=>{const col=NUCP[i][2]===0?[255,140,120]:[150,170,205];dot(p,5.2,col,S.nc);ctx.save();ctx.globalAlpha=S.nc*0.8;ctx.strokeStyle='#fff';ctx.lineWidth=0.8;ctx.beginPath();ctx.arc(p[0],p[1],5.2,0,2*PI);ctx.stroke();ctx.restore()});
+const d=NUCD[Nsel-1],pl=proj(0,-0.45,h1(0,-0.45,tt),psi,al);
+text(d[0]+' · '+d[1],pl[0],pl[1]+22,'600 12.5px Manrope,sans-serif','#e9ecff',S.nc);
+[['proton',[255,140,120]],['neutron',[150,170,205]]].forEach((l,i)=>{const y=136+i*20;ctx.save();ctx.globalAlpha=S.nc;ctx.fillStyle=rgba(l[1],1);ctx.beginPath();ctx.arc(51,y-4,5,0,2*PI);ctx.fill();ctx.restore();text(l[0],70,y,'600 12.5px Manrope,sans-serif',rgba(l[1],1),S.nc,{a:'left'})})}
+if(S.mo>0.02){
+const d=0.23,np=[proj(-d,0,vac1(-d,0,tt),psi,al),proj(d,0,vac1(d,0,tt),psi,al)];
+ctx.save();ctx.strokeStyle='#ffd24a';ctx.setLineDash([3,5]);ctx.lineWidth=1.2;ctx.globalAlpha=S.mo*0.55;ctx.beginPath();
+for(let i=0;i<=60;i++){const a=2*PI*i/60,x=0.56*Math.cos(a),y=0.3*Math.sin(a),p=proj(x,y,h1(x,y,tt),psi,al);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+ctx.stroke();ctx.restore();
+np.forEach(q=>dot(q,4.6,[170,235,120],S.mo));
+const pl=proj(0,-0.42,h1(0,-0.42,tt),psi,al);text('H₂',pl[0],pl[1]+22,'700 13px Manrope,sans-serif','#e9ecff',S.mo)}
+if(S.hu>0.02)human(470,222,1.3,S.hu,0.8);
+if(S.nf>0.02)fields25();
+// atome : nuage 1s et noyau
+if(S.at>0.02||S.sh>0.02){
+const nm=Math.max(S.at,S.sh),pn=proj(0,0,vac1(0,0,tt),psi,al);
+if(S.at>0.02){ctx.save();ctx.strokeStyle='#ffd24a';ctx.setLineDash([3,5]);ctx.lineWidth=1.2;ctx.globalAlpha=S.at*0.55;ctx.beginPath();
+for(let i=0;i<=60;i++){const a=2*PI*i/60,x=JX+0.55*Math.cos(a),y=JY+0.55*Math.sin(a),p=proj(x,y,h1(x,y,tt),psi,al);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+ctx.stroke();ctx.restore()}
+dot(pn,5,[170,235,120],nm);
+text(S.sh>0.5?'noyau':'proton',pn[0]+12,pn[1]-8,'600 12px Manrope,sans-serif','#cdeeb8',nm,{a:'left'})}
+text(step<3?'LE VIDE QUI BOUT':step<5?'LE CHAMP QUANTIQUE':'LES CHAMPS QUANTIQUES',470,32,'700 17px Manrope,sans-serif','#a8a6ff',1,{ls:'6px'});
+text(STEPS[step-1].sub,470,54,'500 14px Manrope,sans-serif','#aab4e8',1);
+const lg=STEPS[step-1].leg;if(lg)text(lg,470,72,'600 13px Manrope,sans-serif','#ffd24a',S.ea);
+if(S.aScope>0.02)drawScope();
+if(S.aPlanes>0.02)drawPlanes();
+if(S.pn5>0.02)panel5();
+if(S.pn6>0.02)panel6();
+if(S.pn7>0.02)panel7();
+if(S.pnG>0.02)panelG();
+if(S.pn8>0.02)panel8();
+if(S.pn9>0.02)panel9();
+if(S.pn10>0.02)panel10();
+if(S.pnA>0.02)panelA();
+if(S.pnB>0.02)panelB();
+if(S.pnC>0.02)panelC();
+if(S.pnD>0.02)panelD();
+if(S.pnE>0.02)panelE();
+}
+function drawScope(){
+const a=S.aScope,x0=190,x1=862,yc=PC,sc=330;
+ctx.save();ctx.globalAlpha=a;
+ctx.fillStyle='#070d20';ctx.strokeStyle='#1e2f63';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(60,PC-48,820,96,8);ctx.fill();ctx.stroke();
+ctx.setLineDash([4,4]);ctx.strokeStyle='#4a5a96';ctx.beginPath();ctx.moveTo(x0,yc);ctx.lineTo(x1+8,yc);ctx.stroke();ctx.setLineDash([]);
+ctx.textAlign='left';ctx.font='700 13px Manrope,sans-serif';ctx.fillStyle='#e8b04a';ctx.fillText('φ en un point',76,yc-12);
+ctx.font='500 12px Manrope,sans-serif';ctx.fillStyle='#aab4e8';ctx.fillText('moyenne = 0',76,yc+8);
+const gr=ctx.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,'rgba(232,176,74,0)');gr.addColorStop(0.35,'rgba(232,176,74,1)');gr.addColorStop(1,'rgba(255,210,122,1)');
+ctx.strokeStyle=gr;ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();
+for(let i=0;i<120;i++){const u=i/119,tau=tt-8*(1-u),x=x0+(x1-x0)*u,y=yc-sc*h1(XP,YP,tau);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ctx.stroke();
+ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(x1,yc-sc*h1(XP,YP,tt),3.6,0,2*PI);ctx.fill();
+ctx.restore()}
+const G=[0.21,0.68,1,0.68,0.21];
+function drawPlanes(){
+ctx.save();ctx.globalAlpha=S.aPlanes;
+const hi=Math.floor(tt/2.4)%5,cy=PC;
+for(let j=0;j<5;j++){
+const cx=130+170*j,sg=sig[j],th=0.9*(j+1)*tt;
+ctx.strokeStyle='#4a5a96';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-46,cy);ctx.lineTo(cx+46,cy);ctx.moveTo(cx,cy-46);ctx.lineTo(cx,cy+46);ctx.stroke();
+let nx=nz[j][0],ny=nz[j][1];
+const isM=(j===1);
+if(isM&&S.rF>0.001){const R=1.73*sg;nx=lerp(nx,R*Math.cos(0.6),S.rF);ny=lerp(ny,R*Math.sin(0.6),S.rF)}
+let vx=nx*Math.cos(th)+ny*Math.sin(th),vy=ny*Math.cos(th)-nx*Math.sin(th);
+if(S.rP>0.001){const k=j+1,ph=-k*2*PI*xcOf(tt)/2.4+0.5,L=1.3*G[j];vx=lerp(vx,L*Math.cos(ph),S.rP);vy=lerp(vy,L*Math.sin(ph),S.rP)}
+const blobA=0.22*(1-S.rP)*(isM?1-S.rF:1);
+ctx.fillStyle=`rgba(127,119,221,${blobA})`;ctx.strokeStyle=`rgba(127,119,221,${Math.min(0.9,blobA*3.5)})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,PS*sg*1.3,0,2*PI);ctx.fill();ctx.stroke();
+if(isM&&S.rF>0.01){ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=`rgba(168,166,255,${0.9*S.rF})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,PS*1.73*sg,0,2*PI);ctx.stroke();ctx.restore()}
+const h=(step===2&&hi===j);
+if(h){ctx.strokeStyle='#e8b04a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,48,0,2*PI);ctx.stroke()}
+const ex=cx+PS*vx,ey=cy-PS*vy;
+ctx.strokeStyle='#8f88f0';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
+ctx.fillStyle='#b9b4ff';ctx.beginPath();ctx.arc(ex,ey,3.8,0,2*PI);ctx.fill();
+let lab='mode '+(j+1);if(isM&&S.rF>0.5)lab+=' · n = 1';if(h)lab+=' · oscillateur';
+ctx.textAlign='center';ctx.font=(h?'700':'500')+' 12.5px Manrope,sans-serif';ctx.fillStyle=h?'#e8b04a':'#aab4e8';ctx.fillText(lab,cx,cy+64);
+}
+ctx.textAlign='left';ctx.font='500 12px Manrope,sans-serif';ctx.fillStyle='#aab4e8';
+ctx.fillText(step===4?'amplitudes c_k des états à un quantum : phases alignées sous la bosse':'plan complexe de chaque mode : rotation à la fréquence ω = k',60,PB+4);
+ctx.restore()}
+function card(x,y,w,h){ctx.fillStyle='rgba(14,22,49,.85)';ctx.strokeStyle='#243158';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fill();ctx.stroke()}
+function tx(s,x,y,font,col,al){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.fillText(s,x,y)}
+function panel5(){
+ctx.save();ctx.globalAlpha=S.pn5;
+tx('quatre propriétés fixées par le champ de l\'électron',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const T=[['charge −e','attire +e,','repousse −e'],['spin ½','deux valeurs :','↑ ou ↓'],['masse m','0,511 MeV : 1836 fois','moins que le proton'],['fermion','jamais deux dans','le même état']];
+for(let i=0;i<4;i++){
+const x=60+209*i,y=PB+14,w=192,h=92,cx=x+28,cy=y+46;
+card(x,y,w,h);
+tx(T[i][0],x+54,y+34,'700 14px Manrope,sans-serif','#5cd6be');
+tx(T[i][1],x+54,y+54,'500 12px Manrope,sans-serif','#aab4e8');
+tx(T[i][2],x+54,y+70,'500 12px Manrope,sans-serif','#aab4e8');
+ctx.save();ctx.strokeStyle='#5cd6be';ctx.fillStyle='#5cd6be';ctx.lineWidth=2;
+if(i===0){ctx.beginPath();ctx.arc(cx,cy,14,0,2*PI);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-6,cy);ctx.lineTo(cx+6,cy);ctx.stroke()}
+if(i===1){const a=1.6*tt;ctx.setLineDash([2,3]);ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy-12,9,3,0,0,2*PI);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(cx,cy+14);ctx.lineTo(cx+9*Math.cos(a),cy-12+3*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.arc(cx+9*Math.cos(a),cy-12+3*Math.sin(a),3,0,2*PI);ctx.fill()}
+if(i===2){ctx.beginPath();ctx.arc(cx,cy,10,0,2*PI);ctx.globalAlpha*=0.35;ctx.fill();ctx.globalAlpha=S.pn5;ctx.stroke();tx('m',cx,cy+4,'700 12px Manrope,sans-serif','#e9ecff','center')}
+if(i===3){ctx.strokeStyle='#ff8096';ctx.beginPath();ctx.roundRect(cx-16,cy-16,32,32,5);ctx.stroke();arrow(cx-6,cy,1,'#5cd6be',16);arrow(cx+6,cy,1,'#5cd6be',16);ctx.strokeStyle='#ff8096';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(cx-18,cy+18);ctx.lineTo(cx+18,cy-18);ctx.stroke()}
+ctx.restore()}
+ctx.restore()}
+function panel6(){
+ctx.save();ctx.globalAlpha=S.pn6;
+const vx=250,vy=PC+18,u=V.u;
+tx('diagramme de Feynman : le temps va de gauche à droite',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+ctx.lineWidth=2.4;ctx.lineCap='round';
+ctx.strokeStyle='#5cd6be';ctx.beginPath();ctx.moveTo(110,vy);ctx.lineTo(vx,vy);ctx.lineTo(390,vy);ctx.stroke();
+ctx.strokeStyle='#ff8096';wavy(vx,vy,340,PC-34,3.6,16,0);
+tx('e⁻',100,vy+5,'700 14px Manrope,sans-serif','#5cd6be','right');tx('e⁻',402,vy+5,'700 14px Manrope,sans-serif','#5cd6be');tx('γ',350,PC-38,'700 14px Manrope,sans-serif','#ff8096');
+if(u<0.45){dot([lerp(110,vx,u/0.45),vy],3.4,[255,226,140],1)}
+else{const w=(u-0.45)/0.55;dot([lerp(vx,390,w),vy],3.4,[255,226,140],1);dot([lerp(vx,340,w),lerp(vy,PC-34,w)],3.2,[255,226,140],Math.min(1,w*5)*(1-Math.max(0,(w-0.85)/0.15)))}
+ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(vx,vy,4+3*V.fl,0,2*PI);ctx.fill();
+tx('vertex',vx+8,vy+20,'600 12px Manrope,sans-serif','#ffd24a');
+const L=[['au vertex :','#e9ecff','700'],['charge conservée : −e → −e + 0','#aab4e8','500'],['énergie et impulsion conservées (avec une ligne virtuelle)','#aab4e8','500'],['force du couplage : e, soit α ≈ 1/137','#aab4e8','500']];
+L.forEach((l,i)=>tx(l[0],470,PC-28+i*22,l[2]+' 13px Manrope,sans-serif',l[1]));
+ctx.restore()}
+function panel7(){
+ctx.save();ctx.globalAlpha=S.pn7;
+tx('masse du proton : environ 938 MeV/c²',470,PB+4,'600 13px Manrope,sans-serif','#e9ecff','center');
+const x0=110,w=720,y=PC-6,h=28,q=w*0.0096;
+ctx.fillStyle='rgba(128,222,106,.28)';ctx.strokeStyle='rgba(128,222,106,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x0,y,w,h,5);ctx.fill();ctx.stroke();
+ctx.fillStyle='#ffd24a';ctx.fillRect(x0,y,Math.max(q,6),h);
+ctx.strokeStyle='#ffd24a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0+3,y+h);ctx.lineTo(x0+3,y+h+14);ctx.stroke();
+tx('3 quarks : environ 9 MeV (≈ 1 %)',x0,y+h+30,'600 12.5px Manrope,sans-serif','#ffd24a');
+tx('énergie de liaison (gluons et mouvement) : environ 929 MeV (≈ 99 %)',x0+w,y+h+30,'600 12.5px Manrope,sans-serif','#9fe38a','right');
+ctx.restore()}
+function panel8(){
+ctx.save();ctx.globalAlpha=S.pn8;
+levels(70,330,1);
+const cx=680,cy=PC+4,R=42,th=1.2*tt;
+tx('amplitude de l\'orbitale 1s',cx,PB+4,'500 12px Manrope,sans-serif','#aab4e8','center');
+ctx.strokeStyle='#4a5a96';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,2*PI);ctx.moveTo(cx-R-8,cy);ctx.lineTo(cx+R+8,cy);ctx.moveTo(cx,cy-R-8);ctx.lineTo(cx,cy+R+8);ctx.stroke();
+const ex=cx+R*Math.cos(th),ey=cy-R*Math.sin(th);
+ctx.setLineDash([3,3]);ctx.strokeStyle='#ffd24a';ctx.globalAlpha*=0.7;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex,cy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=S.pn8;
+ctx.strokeStyle='#8f88f0';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();ctx.fillStyle='#b9b4ff';ctx.beginPath();ctx.arc(ex,ey,4,0,2*PI);ctx.fill();
+ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(ex,cy,3.2,0,2*PI);ctx.fill();
+tx('la phase tourne, |ψ|² reste constant',cx,PC+66,'500 12px Manrope,sans-serif','#aab4e8','center');
+tx('hauteur de la bosse = projection',cx+R+22,cy-4,'500 11.5px Manrope,sans-serif','#ffd24a');
+ctx.restore()}
+function levels(x0,x1,hl){
+const yb=PC+44,yt=PC-44,ym=E=>yb-(-13.6-E)*-1*0+0;
+const YS={'-13.6':PC+44,'-3.4':PC-4,'-1.51':PC-24,'0':PC-40},Y=E=>YS[String(E)];
+tx('niveaux d\'énergie de l\'hydrogène (échelle non respectée)',x0,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const L=[[-13.6,'n = 1','−13,6 eV'],[-3.4,'n = 2','−3,4 eV'],[-1.51,'n = 3','−1,5 eV'],[0,'libre','0 eV']];
+L.forEach((l,i)=>{const y=Y(l[0]),on=(i===0&&hl);ctx.strokeStyle=on?'#ffd24a':'#4a5a96';ctx.lineWidth=on?2.6:1.6;ctx.setLineDash(i===3?[4,4]:[]);ctx.beginPath();ctx.moveTo(x0+40,y);ctx.lineTo(x1-60,y);ctx.stroke();ctx.setLineDash([]);
+tx(l[1],x0,y+4,'600 12px Manrope,sans-serif',on?'#ffd24a':'#aab4e8');tx(l[2],x1-52,y+4,'500 12px Manrope,sans-serif',on?'#ffd24a':'#aab4e8')});
+if(hl){const y=Y(-13.6);dot([x0+40+(x1-x0-100)*(0.5+0.35*Math.sin(tt*0.9)),y-0],3.2,[92,214,190],1)}
+}
+function panel9(){
+ctx.save();ctx.globalAlpha=S.pn9;
+const ly=PC+36,L0=70,L1=310,a=130,b=250,cxA=(a+b)/2,R=(b-a)/2;
+tx('boucle interne : une auto-interaction',L0,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#5cd6be';ctx.beginPath();ctx.moveTo(L0,ly);ctx.lineTo(L1,ly);ctx.stroke();
+ctx.strokeStyle='#ff8096';ctx.lineWidth=2.2;ctx.beginPath();
+const N=60;for(let i=0;i<=N;i++){const ang=PI+PI*i/N,r=R+3*Math.sin(i*PI*0.6);const x=cxA+r*Math.cos(ang),y=ly+r*0.8*Math.sin(ang);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(a,ly,4,0,2*PI);ctx.fill();ctx.beginPath();ctx.arc(b,ly,4,0,2*PI);ctx.fill();
+const s=(tt*0.22)%1;let p;
+if(s<0.2)p=[lerp(L0,a,s/0.2),ly];else if(s<0.8){const k=(s-0.2)/0.6,ang=PI+PI*k;p=[cxA+R*Math.cos(ang),ly+R*0.8*Math.sin(ang)]}else p=[lerp(b,L1,(s-0.8)/0.2),ly];
+dot(p,3.4,[255,226,140],1);
+tx('e⁻',L0-6,ly+5,'700 13px Manrope,sans-serif','#5cd6be','right');tx('e⁻',L1+8,ly+5,'700 13px Manrope,sans-serif','#5cd6be');
+tx('ligne interne : jamais détectée',cxA,PB+24,'600 12px Manrope,sans-serif','#ff8096','center');
+tx('2 vertex',cxA,ly+22,'600 12px Manrope,sans-serif','#ffd24a','center');
+// Lamb
+tx('niveaux n = 2 (exagéré)',560,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+tx('sans boucle',560,PB+26,'600 12px Manrope,sans-serif','#e9ecff','center');tx('avec boucle',735,PB+26,'600 12px Manrope,sans-serif','#e9ecff','center');
+const yA=PC+20,yL=PC+2,tr=0.5+0.5*Math.sin(tt*0.8);
+const seg=(x,y,c,l)=>{ctx.strokeStyle=c;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x-22,y);ctx.lineTo(x+22,y);ctx.stroke();tx(l,x,y+18,'600 12px Manrope,sans-serif',c,'center')};
+seg(535,yA,'#9aa3d8','2s');seg(588,yA,'#9aa3d8','2p');
+seg(710,yL,'#ffd24a','2s');seg(763,yA,'#9aa3d8','2p');
+ctx.strokeStyle='#aab4e8';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(630,PC+10);ctx.lineTo(670,PC+10);ctx.stroke();ctx.beginPath();ctx.moveTo(662,PC+5);ctx.lineTo(670,PC+10);ctx.lineTo(662,PC+15);ctx.stroke();
+ctx.strokeStyle='#ffd24a';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(806,yL);ctx.lineTo(814,yL);ctx.lineTo(814,yA);ctx.lineTo(806,yA);ctx.stroke();
+tx('Lamb',822,PC+14,'700 12.5px Manrope,sans-serif','#ffd24a');
+tx('≈ 1058 MHz  (≈ 4×10⁻⁶ eV)',735,PC+62,'600 12px Manrope,sans-serif','#ffd24a','center');
+ctx.restore()}
+function panelA(){
+ctx.save();ctx.globalAlpha=S.pnA;
+tx('charges des quarks : up +2/3, down −1/3',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const R=[['proton','u u d','+2/3 + 2/3 − 1/3 = +1',0],['neutron','u d d','+2/3 − 1/3 − 1/3 = 0',1]];
+R.forEach((r,i)=>{const y=PC-14+i*42,on=(S.n1>0.5)===(i===1);card(60,y,480,34);if(on){ctx.strokeStyle='#ffd24a';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(60,y,480,34,8);ctx.stroke()}
+tx(r[0],78,y+22,'700 14px Manrope,sans-serif',on?'#ffd24a':'#e9ecff');tx(r[1],170,y+22,'700 15px Manrope,sans-serif','#9fe38a');tx(r[2],250,y+22,'600 13px Manrope,sans-serif','#aab4e8')});
+const L=['masse du proton : 938,27 MeV','masse du neutron : 939,57 MeV','écart : environ 1,29 MeV','spin ½ pour les deux'];
+L.forEach((l,i)=>tx(l,600,PC-4+i*22,(i===2?'700':'500')+' 13px Manrope,sans-serif',i===2?'#ffd24a':'#aab4e8'));
+ctx.restore()}
+function panelB(){
+ctx.save();ctx.globalAlpha=S.pnB;
+const x0=90,x1=500,yb=PC+2,sc=7,X=r=>x0+(x1-x0)*r/3,Vf=r=>5*Math.exp(-Math.pow(r/0.45,3))-3.2*Math.exp(-Math.pow((r-1.0)/0.6,2));
+tx('énergie potentielle entre deux nucléons (forme schématique)',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+ctx.strokeStyle='#4a5a96';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,PB+20);ctx.lineTo(x0,PC+46);ctx.moveTo(x0,yb);ctx.lineTo(x1+10,yb);ctx.stroke();
+for(let r=1;r<=3;r++){ctx.beginPath();ctx.moveTo(X(r),yb-3);ctx.lineTo(X(r),yb+3);ctx.stroke();tx(r+' fm',X(r),yb+(r===1?-8:16),'500 11.5px Manrope,sans-serif','#aab4e8','center')}
+ctx.strokeStyle='#ffb35e';ctx.lineWidth=2.4;ctx.beginPath();
+for(let i=0;i<=100;i++){const r=0.15+2.85*i/100,x=X(r),y=yb-Vf(r)*sc;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+tx('répulsion',X(0.55),yb-24,'600 12px Manrope,sans-serif','#ff8096');tx('attraction',X(1.5),yb+30,'600 12px Manrope,sans-serif','#9fe38a');
+const rm=2.4*sepx(tt);dot([X(rm),yb-Vf(rm)*sc],3.6,[255,226,140],1);
+['deutéron : un proton et un neutron','énergie de liaison : 2,2 MeV','échange de mésons (le pion)','1 fm = 10⁻¹⁵ m'].forEach((l,i)=>tx(l,580,PC-14+i*22,(i===1?'700':'500')+' 13px Manrope,sans-serif',i===1?'#ffd24a':'#aab4e8'));
+ctx.restore()}
+function panelC(){
+ctx.save();ctx.globalAlpha=S.pnC;
+const d=NUCD[Nsel-1];
+tx('noyau choisi : '+d[0]+' · '+d[1],60,PB+4,'700 13px Manrope,sans-serif','#e9ecff');
+card(60,PC-22,440,70);
+tx('Z = '+d[2]+' proton'+(d[2]>1?'s':'')+'   ·   N = '+d[3]+' neutron'+(d[3]>1?'s':''),78,PC+4,'700 14px Manrope,sans-serif','#ffa593');
+tx('nombre de nucléons : A = '+(d[2]+d[3]),78,PC+24,'500 12.5px Manrope,sans-serif','#aab4e8');
+tx(d[4],78,PC+42,'600 12.5px Manrope,sans-serif',d[4]==='stable'?'#9fe38a':'#ff8096');
+['Z fixe l\'élément : électrons et chimie','N fixe l\'isotope : même élément, masse différente','neutron libre : se désintègre en ≈ 15 min','dans un noyau stable, il tient grâce à la force nucléaire'].forEach((l,i)=>tx(l,540,PC-8+i*22,'500 13px Manrope,sans-serif','#aab4e8'));
+ctx.restore()}
+function panelD(){
+ctx.save();ctx.globalAlpha=S.pnD;
+tx('niveaux d\'énergie de la molécule H₂',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const yA=PC+6,yB=PC+34,yU=PC-24,seg=(x0,x1,y,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w||2.4;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke()};
+ctx.setLineDash([3,4]);ctx.strokeStyle='#4a5a96';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(140,yA);ctx.lineTo(205,yB);ctx.moveTo(340,yA);ctx.lineTo(275,yB);ctx.moveTo(140,yA);ctx.lineTo(205,yU);ctx.moveTo(340,yA);ctx.lineTo(275,yU);ctx.stroke();ctx.setLineDash([]);
+seg(80,140,yA,'#9aa3d8');seg(340,400,yA,'#9aa3d8');seg(205,275,yB,'#ffd24a',3);seg(205,275,yU,'#9aa3d8');
+arrow(110,yA-14,1,'#5cd6be',16);arrow(370,yA-14,-1,'#9fe38a',16);arrow(232,yB-14,1,'#5cd6be',16);arrow(248,yB-14,-1,'#9fe38a',16);
+tx('1s',110,yA+18,'600 12px Manrope,sans-serif','#aab4e8','center');tx('1s',370,yA+18,'600 12px Manrope,sans-serif','#aab4e8','center');
+tx('liante',240,yB+18,'600 12px Manrope,sans-serif','#ffd24a','center');tx('antiliante (vide)',240,yU-8,'600 12px Manrope,sans-serif','#aab4e8','center');
+['liaison chimique de H₂','énergie de liaison : environ 4,5 eV','deutéron (noyau) : environ 2,2 MeV','soit environ 500 000 fois plus'].forEach((l,i)=>tx(l,500,PC-14+i*22,(i===1?'700':'500')+' 13px Manrope,sans-serif',i===1?'#ffd24a':'#aab4e8'));
+ctx.restore()}
+function panelE(){
+ctx.save();ctx.globalAlpha=S.pnE;
+tx('nombre de particules dans un corps de 70 kg (échelle logarithmique)',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const R=[['quarks','≈ 10²⁹',29.1,'#9fe38a'],['protons et neutrons','≈ 4×10²⁸',28.6,'#ffa593'],['électrons','≈ 2×10²⁸',28.3,'#5cd6be']];
+R.forEach((r,i)=>{const y=PC-18+i*26,w=420*r[2]/29.2;tx(r[0],60,y+13,'600 12.5px Manrope,sans-serif',r[3]);ctx.fillStyle=r[3];ctx.globalAlpha=S.pnE*0.55;ctx.beginPath();ctx.roundRect(210,y,w,16,4);ctx.fill();ctx.globalAlpha=S.pnE;tx(r[1],210+w+10,y+13,'700 13px Manrope,sans-serif',r[3])});
+tx('estimation pour 70 kg',720,PC-6,'500 12px Manrope,sans-serif','#aab4e8','left');
+tx('ordres de grandeur',720,PC+14,'500 12px Manrope,sans-serif','#aab4e8','left');
+tx('1 point du corps ≈ 2×10²⁷',720,PC+34,'500 12px Manrope,sans-serif','#aab4e8','left');
+ctx.restore()}
+const NAMES=['Hydrogène','Hélium','Lithium','Béryllium','Bore','Carbone','Azote','Oxygène','Fluor','Néon'],SYM=['H','He','Li','Be','B','C','N','O','F','Ne'];
+const SUP=['','¹','²','³','⁴','⁵','⁶'];
+function config(z){const a=Math.min(2,z),b=Math.max(0,Math.min(2,z-2)),c=Math.max(0,z-4);return '1s'+SUP[a]+(b?' 2s'+SUP[b]:'')+(c?' 2p'+SUP[c]:'')}
+function panel10(){
+ctx.save();ctx.globalAlpha=S.pn10;
+const z=Z,n1=Math.min(2,z),n2s=Math.max(0,Math.min(2,z-2)),n2p=Math.max(0,z-4);
+tx('remplissage : deux électrons au plus par case, spins opposés',60,PB+4,'500 12px Manrope,sans-serif','#aab4e8');
+const by=PC-6,bw=32;
+const groups=[['1s',60,1],['2s',60+bw+30,1],['2p',60+2*(bw+30),3]];
+const filled=(gi,b)=>{if(gi===0)return [n1>=1,n1>=2];if(gi===1)return [n2s>=1,n2s>=2];return [n2p>b,n2p>3+b]};
+groups.forEach((g,gi)=>{
+for(let b=0;b<g[2];b++){const x=g[1]+b*(bw+4);ctx.strokeStyle='#4a5a96';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(x,by,bw,bw+8,4);ctx.stroke();
+const f=filled(gi,b);if(f[0])arrow(x+10,by+(bw+8)/2,1,'#5cd6be',22);if(f[1])arrow(x+22,by+(bw+8)/2,-1,'#9fe38a',22)}
+tx(g[0],g[1]+(g[2]*(bw+4)-4)/2,by+bw+30,'600 12px Manrope,sans-serif','#aab4e8','center')});
+const nm=NAMES[z-1]+' · Z = '+z;tx(nm,60,PB+24,'700 14px Manrope,sans-serif','#e9ecff');tx(config(z),60+ctx.measureText(nm).width+16,PB+24,'700 14px Manrope,sans-serif','#ffd24a');
+ctx.restore();
+ctx.save();ctx.globalAlpha=S.pn10;
+for(let i=0;i<10;i++){const x=400+48*i,y=PC-24,on=(i+1===z);ctx.fillStyle=on?'rgba(255,210,74,.2)':'rgba(14,22,49,.85)';ctx.strokeStyle=on?'#ffd24a':'#243158';ctx.lineWidth=on?2:1;ctx.beginPath();ctx.roundRect(x,y,44,48,6);ctx.fill();ctx.stroke();
+tx(String(i+1),x+5,y+14,'500 10.5px Manrope,sans-serif','#aab4e8');tx(SYM[i],x+22,y+34,'700 16px Manrope,sans-serif',on?'#ffd24a':'#e9ecff','center')}
+tx('période 1',400,PC-32,'500 11.5px Manrope,sans-serif','#aab4e8');tx('période 2',400+48*2,PC-32,'500 11.5px Manrope,sans-serif','#aab4e8');
+ctx.restore()}
+function buildTicks(){const t=document.getElementById('zticks'),key=step===11?'n':step===7?'i':'x';
+if(t.dataset.k!==key){t.dataset.k=key;t.innerHTML='';
+if(step===7)IX.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k+1;b.style.left='calc(8px + (100% - 16px) * '+(k/(IX.length-1))+')';b.innerHTML='<b>'+d[0]+'</b><small>'+d[1]+'</small>';b.addEventListener('click',()=>{Iauto=false;const i=document.getElementById('zin');i.value=k+1;i.dispatchEvent(new Event('input',{bubbles:true}))});t.appendChild(b)});
+if(step===11)NUCD.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k+1;b.style.left='calc(8px + (100% - 16px) * '+(k/(NUCD.length-1))+')';b.innerHTML='<b>'+d[0]+'</b><small>'+d[1]+'</small>';
+b.addEventListener('click',()=>{const i=document.getElementById('zin');i.value=k+1;i.dispatchEvent(new Event('input',{bubbles:true}))});t.appendChild(b)})}
+t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.k===(step===7?Isel:Nsel)))}
+function syncZ(){buildTicks();const i=document.getElementById('zin'),o=document.getElementById('zout'),l=document.getElementById('zlab');
+if(step===7){l.textContent='Interaction';i.min=1;i.max=5;i.value=Isel;o.textContent=IX[Isel-1][0]}
+else if(step===11){l.textContent='Noyau';i.min=1;i.max=5;i.value=Nsel;o.textContent=NUCD[Nsel-1][0]+' · '+NUCD[Nsel-1][1]}
+else{l.textContent='Z';i.min=1;i.max=10;i.value=Z;o.textContent=SYM[Z-1]+' · '+NAMES[Z-1]}}
+function update(dt){
+const e=Math.min(1,dt*2.5),T=TG[step];
+if(step===7&&Iauto&&playing&&!reduce){const k=1+Math.floor(tt/5)%5;if(k!==Isel){Isel=k;syncZ()}}
+for(let k=0;k<5;k++)IXA[k]+=((step===7&&Isel-1===k?1:0)-IXA[k])*Math.min(1,dt*4);
+for(const k in T)S[k]+=(T[k]-S[k])*e;
+const f1t=Math.min(2,Z)/2,f2t=Math.sqrt(Math.max(0,Z-2)/8);
+S.f1+=(f1t-S.f1)*e;S.f2+=(f2t-S.f2)*e;
+if(playing){tt+=dt;const th=Math.exp(-dt/2.5),sg=Math.sqrt(1-th*th);nz.forEach((z,j)=>{z[0]=z[0]*th+sg*sig[j]*gauss();z[1]=z[1]*th+sg*sig[j]*gauss()});
+}}
+function loop(ts){if(last===null)last=ts;const dt=Math.min((ts-last)/1000,0.1);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+const nav=document.getElementById('nav'),btnPrev=document.getElementById('prev'),btnNext=document.getElementById('next'),btnPause=document.getElementById('pause');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.title=s.t;b.innerHTML='<span class="n">'+(i+1)+'</span>'+s.short;b.addEventListener('click',()=>go(i+1));nav.appendChild(b)});
+function go(n){
+step=Math.max(1,Math.min(NS,n));const s=STEPS[step-1];
+document.getElementById('ttl').textContent=s.t;
+document.getElementById('lede').textContent=s.lede;
+document.getElementById('txt').innerHTML=s.txt.map(p=>'<p>'+p+'</p>').join('');
+document.getElementById('keep').innerHTML=s.keep.map(p=>'<li>'+p+'</li>').join('');
+document.getElementById('lim').textContent=s.lim;
+[...nav.children].forEach((b,i)=>{if(i+1===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+btnPrev.disabled=step===1;btnNext.disabled=step===NS;btnNext.textContent=step===NS?'Fin du parcours':'Suivant';
+document.getElementById('zwrap').hidden=!(step===7||step===11);
+syncZ();
+try{if(location.hash!=='#etape-'+step)history.replaceState(null,'','#etape-'+step)}catch(e){}
+if(reduce)for(const k in TG[step])S[k]=TG[step][k];
+if(!playing||reduce)draw()}
+btnPrev.addEventListener('click',()=>go(step-1));
+btnNext.addEventListener('click',()=>go(step+1));
+document.getElementById('zin').addEventListener('input',e=>{if(step===7){Isel=+e.target.value;Iauto=false}else if(step===11){Nsel=+e.target.value;NUCP=nucList(tt)}else{Z=+e.target.value;zAuto=false;if(!playing||reduce){S.f1=Math.min(2,Z)/2;S.f2=Math.sqrt(Math.max(0,Z-2)/8)}}syncZ();if(!playing||reduce)draw()});
+function setPause(){btnPause.className=playing?'':'on';btnPause.setAttribute('aria-pressed',playing?'false':'true')}
+btnPause.addEventListener('click',()=>{playing=!playing;setPause()});
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);});
+addEventListener('resize',()=>{fit();draw()});
+addEventListener('hashchange',()=>{const m=/^#etape-(\d+)$/.exec(location.hash);if(m)go(+m[1])});
+fit();setPause();syncZ();
+const m0=/^#etape-(\d+)$/.exec(location.hash);
+go(m0?+m0[1]:1);
+if(reduce){const T=TG[step];for(const k in T)S[k]=T[k]}
+draw();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

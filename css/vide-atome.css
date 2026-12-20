@@ -1,0 +1,27 @@
+/* Version : 1.0 */
+/* QuantumSite — page « Du vide à l'atome » : cadre du parcours interactif. Complète css/fondations.css. */
+.vide-atome { max-width: 1280px; margin: 0 auto; }
+.va-intro {
+  max-width: 62rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texte-doux);
+}
+.va-intro a { color: var(--texte); text-underline-offset: 0.2em; }
+.va-intro a:hover, .va-intro a:focus-visible { color: var(--cyan); }
+.va-cadre {
+  border: 1px solid rgba(159, 179, 214, 0.22);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #070b1c;
+}
+.va-cadre iframe {
+  display: block;
+  width: 100%;
+  height: 1700px;          /* valeur de départ ; le script ajuste la hauteur à celle du parcours */
+  border: 0;
+}
+.va-retour { margin: 1.5rem 0 0; }
+.va-retour a { color: var(--texte-doux); text-underline-offset: 0.2em; }
+.va-retour a:hover, .va-retour a:focus-visible { color: var(--texte); }
