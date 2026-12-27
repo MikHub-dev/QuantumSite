@@ -47,7 +47,7 @@ L'index est construit dans le navigateur à partir des pages du menu et des fich
 - `axiomisation.html`, `fiches-quantiques.html`, `fiches-mathematiques.html`, `fiches-informatiques.html` : pages des quatre séries.
 - `donnees/` : le contenu des fiches (textes, formules, illustrations), le symbole de chaque thème et, si besoin, un préambule (`preambule`) affiché sous le titre.
 - `js/fiches.js` : le moteur commun (vignettes, paquet, marques, préambule).
-- `philosophie.html` : trois paradigmes philosophiques (mathématiques et ordre de l'univers, symétries et forces, géométrie et réalité), précédés de la définition d'un paradigme philosophique.
+- `philosophie.html` : trois paradigmes philosophiques (mathématiques et ordre de l'univers, symétries et forces, géométrie et réalité), précédés de la définition d'un paradigme philosophique ; puis « Philosophie quantique selon Popper, Heisenberg, Bitbol » (six parties, un dessin par partie dans `images/philosophie/`), écrite pour des collégiens, avec des encadrés « Pour aller plus loin » pour les lycéens.
 - `solide.html`, `css/solide.css` : la page Le solide (même fond et même typographie que Philosophie).
 - `dictionnaire.html`, `css/dictionnaire.css` : la page Dictionnaire (même fond et même typographie que Le solide) ; chaque définition est un bloc `<article class="entree" id="…">` avec un titre `h2`, rangé dans la section de sa lettre, et la recherche du site la trouve sous son nom.
 - `spin.html`, `css/spin.css`, `images/spin/` : la page Spin (même fond et même typographie que Les quasiparticules) ; les dessins sont posés sur des cartes claires.

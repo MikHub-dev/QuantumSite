@@ -1,4 +1,4 @@
-/* Version : 1.3 */
+/* Version : 1.4 */
 /* =====================================================================
    QuantumSite — page Philosophie (trois paradigmes philosophiques)
    Complète css/style.css (en-tête, couleurs du site).
@@ -216,6 +216,93 @@
   color: var(--texte);
 }
 
+/* ---------- Philosophie quantique (Popper, Heisenberg, Bitbol) ---------- */
+
+.sommaire .large { grid-column: 1 / -1; }
+
+.partie-quantique {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  scroll-margin-top: calc(var(--hauteur-entete) + 1.5rem);
+}
+.partie-quantique h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--texte);
+}
+
+.vignette.dessin { background: none; overflow: hidden; }
+.vignette.dessin img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.postulat h2 cite { font-style: italic; }
+
+.postulat p a,
+.postulat li a,
+.sources a {
+  color: var(--texte);
+  text-decoration-color: var(--couleur, var(--cyan));
+  text-underline-offset: 0.2em;
+}
+.postulat p a:hover,
+.postulat li a:hover,
+.sources a:hover { color: var(--couleur, var(--cyan)); }
+.postulat p a:focus-visible,
+.postulat li a:focus-visible,
+.sources a:focus-visible { outline: 2px solid var(--couleur, var(--cyan)); outline-offset: 2px; }
+
+/* Schéma : des équations à la conséquence, en trois cases reliées par une flèche */
+.chaine {
+  clear: both;
+  margin: 1.4rem 0 1.5rem;
+  padding: 1rem 1.2rem 1.2rem;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: rgba(8, 20, 48, 0.55);
+}
+.chaine figcaption { margin-bottom: 0.8rem; font-size: 1.1rem; font-weight: 500; color: var(--texte); }
+.chaine ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chaine li {
+  position: relative;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--texte-doux);
+  border-radius: 8px;
+  line-height: 1.45;
+  hyphens: manual;
+}
+.chaine li.verifie { border: 1px solid var(--cyan); background: rgba(95, 212, 255, 0.12); }
+.chaine li + li::before {
+  content: "\2192";
+  position: absolute;
+  top: 50%;
+  left: -2.6rem;
+  width: 2.6rem;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.5rem;
+  color: var(--texte-doux);
+}
+.chaine .etat { display: block; font-family: "Jost", "Segoe UI", system-ui, sans-serif; font-size: 0.9rem; color: var(--texte-doux); }
+.chaine .verifie .etat { color: var(--cyan); }
+.chaine strong { display: block; }
+
+.sources .groupes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 0.6rem 2rem;
+  margin-top: 0.7rem;
+}
+.sources li { overflow-wrap: anywhere; }
+
 /* ---------- Écrans étroits ---------- */
 
 @media (max-width: 900px) {
@@ -225,11 +312,14 @@
 @media (max-width: 680px) {
   .sommaire ol { grid-template-columns: 1fr; gap: 0.5rem; }
   .lien-postulat { padding: 0.7rem 0.9rem; }
+  .chaine ol { grid-template-columns: 1fr; }
+  .chaine li + li::before { content: "\2193"; top: -2.6rem; left: 0; width: 100%; height: 2.6rem; line-height: 2.6rem; transform: none; }
 }
 
 @media (max-width: 560px) {
   .page-philosophie { --vignette-l: 50vw; }
   .vignette { margin-right: 0.9rem; }
+  .vignette.dessin { float: none; width: min(100%, 16rem); margin: 0 auto 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
