@@ -12,6 +12,7 @@ Site aide-mémoire sur les notions de la quantique.
 - **Dictionnaire** (`dictionnaire.html`) : 132 définitions, par ordre alphabétique, des mots importants de la page Le solide (champs et particules, interactions, cristal et quasiparticules, molécules du vivant, cellule et organisme) et des pages Particules et ondes (lumière, champs, relativité, espace), avec une barre des lettres en haut de page qui mène directement à chaque lettre et des renvois entre définitions.
 - **Fiches Quantiques** (`fiches-quantiques.html`) : 50 flashcards illustrées, réparties en six thèmes (Fondations, Formalisme, Mesure, Particules, Intrication, Technologies).
 - **Axiomisation** (`axiomisation.html`) : 42 flashcards sur les postulats physiques de la mécanique quantique et leur socle mathématique (espace de Hilbert, opérateurs, théorèmes clés, distributions), réparties en huit thèmes, avec un préambule sur les mots « postulat » et « axiome ».
+- **Géométrie quantique** (`geometrie-quantique.html`, item du menu vertical après Axiomisation, `css/geometrie-quantique.css`, `js/geometrie-quantique.js`) : la mécanique quantique expliquée par la géométrie, en huit points (état, règle de Born, sphère de Bloch, incertitude, évolution, courbure et phase de Berry, intrication et test de Bell, informatique quantique), avec onze images SVG animées en 3D, calculées dans le navigateur, que l'on peut tourner, mettre en pause et faire avancer. Même fond et même typographie que la page Spin (`css/spin.css`).
 - **Fiches Informatiques** (`fiches-informatiques.html`) : 70 flashcards sur l'informatique quantique, réparties en dix thèmes qui suivent la pile d'un ordinateur quantique, du qubit jusqu'aux usages et à l'infrastructure, avec un préambule.
 - **Fiches Mathématiques** (`fiches-mathematiques.html`) : 100 flashcards « Outils mathématiques de la quantique », chacune avec sa formule, sa définition et une illustration SVG calculée, réparties en seize thèmes.
 - **Spin** (`spin.html`) : le spin d'une particule, de l'image de la toupie-boussole (infographie de ses usages : IRM, disques durs, aimants, chimie, qubits) à la précession de Larmor, la définition, l'exemple de l'électron et la sphère de Bloch, deux précisions sur la mesure et la superposition, et le tableau des spins des particules élémentaires.
@@ -25,7 +26,7 @@ Site aide-mémoire sur les notions de la quantique.
 
 ## Menus
 
-- Menu horizontal (en haut) et menu vertical (à l'extrême gauche : Frise, Fiches Quantiques, Fiches Mathématiques, Fiches Informatiques, Axiomisation) sont présents sur toutes les pages. Le menu vertical est recopié à l'identique dans chaque page ; la recherche lit les deux menus.
+- Menu horizontal (en haut) et menu vertical (à l'extrême gauche : Frise, Fiches Quantiques, Fiches Mathématiques, Fiches Informatiques, Axiomisation, Géométrie quantique) sont présents sur toutes les pages. Le menu vertical est recopié à l'identique dans chaque page ; la recherche lit les deux menus.
 
 ## Utilisation
 

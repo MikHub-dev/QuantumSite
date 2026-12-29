@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Version : 1.0 -->
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuantumSite — Géométrie quantique</title>
+  <meta name="description" content="La mécanique quantique expliquée par la géométrie, en huit points illustrés d'images animées en 3D : état, règle de Born, sphère de Bloch, incertitude, évolution, phase de Berry, intrication, porte de Hadamard et algorithme de Grover.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2.17">
+  <link rel="stylesheet" href="css/recherche.css?v=1.3">
+  <link rel="stylesheet" href="css/spin.css?v=1.1">
+  <link rel="stylesheet" href="css/geometrie-quantique.css?v=1.0">
+</head>
+<body class="page-spin page-geometrie">
+
+  <header class="entete">
+    <a class="famzak-retour" href="https://famzak.github.io/" title="Retour à FamZakSites" style="flex:none;white-space:nowrap;font-size:.85rem;color:#9fb3d6;text-decoration:none;margin-right:1rem">&larr; FamZakSites</a><a class="nom-site" href="index.html">QuantumSite</a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="fondations.html">Fondations</a></li>
+        <li><a href="du-vide-a-latome.html">Du vide à l'atome</a></li>
+        <li><a href="philosophie.html">Philosophie</a></li>
+        <li><a href="spin.html">Spin</a></li>
+        <li><a href="solide.html">Le solide</a></li>
+        <li><a href="quasiparticules.html">Les quasiparticules</a></li>
+        <li><a href="confinement-quarks.html">Confinement des quarks</a></li>
+        <li><a href="particules-et-ondes.html">Particules et ondes</a></li>
+        <li><a href="dictionnaire.html">Dictionnaire</a></li>
+        <li><a href="videos.html">Vidéos</a></li>
+      </ul>
+    </nav>
+    <div class="nav-search">
+      <input id="global-search" type="search" placeholder="Rechercher... (+ = ET, espace = OU)" aria-label="Rechercher dans le site" autocomplete="off" />
+    </div>
+  </header>
+
+  <nav class="menu-lateral" aria-label="Menu latéral">
+    <ul>
+      <li><a href="frise.html">Frise</a></li>
+      <li><a href="fiches-quantiques.html">Fiches Quantiques</a></li>
+      <li><a href="fiches-mathematiques.html">Fiches Mathématiques</a></li>
+      <li><a href="fiches-informatiques.html">Fiches Informatiques</a></li>
+      <li><a href="axiomisation.html">Axiomisation</a></li>
+      <li><a href="geometrie-quantique.html" aria-current="page">Géométrie quantique</a></li>
+    </ul>
+  </nav>
+
+
+  <main class="spin geometrie">
+
+    <header class="spin-titre">
+      <h1>La mécanique quantique par la géométrie</h1>
+      <p class="sous-titre">Un état est une direction, une mesure est une projection, une évolution est une rotation</p>
+    </header>
+
+    <nav class="sommaire" aria-label="Sommaire de la page">
+      <a href="#etat">L'état</a>
+      <a href="#born">La probabilité</a>
+      <a href="#bloch">La sphère de Bloch</a>
+      <a href="#incertitude">L'incertitude</a>
+      <a href="#evolution">L'évolution</a>
+      <a href="#berry">La courbure</a>
+      <a href="#intrication">L'intrication</a>
+      <a href="#calcul">L'informatique quantique</a>
+      <a href="#limites">Ce que la géométrie n'explique pas</a>
+    </nav>
+
+    <section class="partie" id="idee" aria-label="L'idée centrale">
+      <div class="geo-deux">
+        <div>
+          <p class="chapeau"><b>L'idée centrale&nbsp;:</b> presque toute la mécanique quantique tient dans trois gestes de géométrie. Un état est une <b>direction</b>, une mesure est une <b>projection</b>, une évolution est une <b>rotation</b>.</p>
+          <p>Cette géométrie n'est pas celle de l'espace qui nous entoure. Elle vit dans l'espace de Hilbert, où chaque axe représente un résultat de mesure possible.</p>
+          <p>Chaque image est en 3D&nbsp;: faites-la glisser pour la tourner. Le bouton la met en pause, le curseur la fait avancer. Pour les qubits, le <b>cyan</b> correspond au résultat 0, le <b>rouge</b> au résultat 1 et l'<b>or</b> à ce qui est entre les deux.</p>
+        </div>
+        <figure class="geo-image geo-ouverture" data-f="hero">
+          <figcaption>Deux ondes qui interfèrent : la signature du monde quantique.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="etat" aria-labelledby="etat-titre">
+      <h2 id="etat-titre">1. L'état est une direction</h2>
+      <div class="geo-deux">
+        <div>
+          <p>Un qubit a deux résultats possibles, 0 ou 1. On leur donne deux axes perpendiculaires, |0⟩ et |1⟩. L'état est une flèche de longueur 1 :</p>
+          <p class="geo-formule"><b>|ψ⟩ = a|0⟩ + b|1⟩</b></p>
+          <p>Une « superposition » est une flèche oblique, alignée sur aucun des deux axes. La perpendicularité, elle, veut dire que deux résultats sont parfaitement distinguables.</p>
+          <p>La lumière en donne un exemple réel : la <b>direction de vibration</b> d'un photon, sa polarisation, est exactement un tel état.</p>
+        </div>
+        <figure class="geo-image" data-f="etat">
+          <figcaption>L'onde vibre d'abord à l'horizontale (|0⟩, cyan), puis bascule jusqu'à la verticale (|1⟩, rouge). Entre les deux, elle est dans une superposition. Le disque montre la direction de vibration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="born" aria-labelledby="born-titre">
+      <h2 id="born-titre">2. La probabilité, c'est Pythagore</h2>
+      <div class="geo-deux">
+        <div>
+          <p>Mesurer revient à projeter la flèche sur les axes. La probabilité d'un résultat est le <b>carré</b> de la projection : c'est la règle de Born.</p>
+          <p class="geo-formule"><b>P(0) = |a|² et P(1) = |b|²</b></p>
+          <p>La flèche est l'hypoténuse, de longueur 1, d'un triangle rectangle. Les deux carrés ont donc toujours une aire totale de 1 : les probabilités totalisent 100 %.</p>
+        </div>
+        <figure class="geo-image" data-f="born">
+          <figcaption>Aire cyan + aire rouge = aire dorée, quel que soit l'angle. Les trois dalles ont la même épaisseur, donc l'égalité vaut aussi pour les volumes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="bloch" aria-labelledby="bloch-titre">
+      <h2 id="bloch-titre">3. La sphère de Bloch</h2>
+      <div class="geo-deux">
+        <div>
+          <p>Les nombres a et b sont complexes, et multiplier toute la flèche par une même phase ne change rien d'observable. Une fois cette redondance retirée, les états d'un qubit forment exactement une <b>sphère</b>.</p>
+          <p>Les angles y sont doublés : les vibrations horizontale et verticale, perpendiculaires, deviennent deux pôles opposés.</p>
+          <p>Tourner autour de l'équateur change la <b>phase relative</b>. Elle est invisible dans P(0) et P(1), mais c'est elle qui produit les interférences. Pour la lumière, elle change la forme de l'onde : diagonale, elliptique, puis en hélice.</p>
+        </div>
+        <figure class="geo-image" data-f="bloch">
+          <figcaption>Le même état vu de deux façons : l'onde lumineuse à gauche, la bille blanche sur la sphère à droite. La couleur indique la probabilité : cyan pour 0, rouge pour 1, or pour 50/50.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="incertitude" aria-labelledby="incertitude-titre">
+      <h2 id="incertitude-titre">4. L'incertitude : des axes inclinés</h2>
+      <div class="geo-deux">
+        <div>
+          <p>Mesurer une autre grandeur, c'est projeter sur d'autres axes. Si les deux systèmes sont inclinés l'un par rapport à l'autre, aucune flèche ne peut être alignée sur les deux à la fois.</p>
+          <p>Une réponse <b>certaine</b> dans l'un est donc <b>incertaine</b> dans l'autre.</p>
+          <p>La position et l'impulsion sont deux systèmes d'axes de ce genre. Le principe de Heisenberg en découle : préciser l'une étale forcément l'autre. Il se démontre par l'inégalité de Cauchy-Schwarz : un cosinus ne dépasse pas 1.</p>
+          <p>Ce n'est pas une maladresse de l'appareil de mesure.</p>
+        </div>
+        <figure class="geo-image" data-f="incertitude">
+          <figcaption>La hauteur représente la densité de probabilité, et les deux collines gardent le même volume. Le produit des largeurs est ici à son minimum, ħ/2, noté 1 ; les écarts sont donnés par rapport à l'équilibre.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="evolution" aria-labelledby="evolution-titre">
+      <h2 id="evolution-titre">5. L'évolution est une rotation</h2>
+      <div class="geo-deux">
+        <div>
+          <p>La probabilité totale reste égale à 1, donc la flèche garde sa longueur. L'équation de Schrödinger décrit une rotation, dite <b>unitaire</b>, pilotée par l'énergie.</p>
+          <p>Chaque état d'énergie définie a son aiguille de phase, qui tourne d'autant plus vite que l'énergie est grande. Seul l'<b>écart</b> entre les aiguilles se voit : il fait tourner l'état, et la probabilité se déplace.</p>
+          <p>Un état d'énergie définie n'a qu'une aiguille, donc aucun écart. Il est stationnaire, comme un atome dans son état fondamental.</p>
+        </div>
+        <figure class="geo-image" data-f="evolution">
+          <figcaption>Une particule dans une boîte, en superposition de deux niveaux d'énergie. Le relief est la probabilité de la trouver à chaque endroit : il ballotte au rythme de l'écart entre les phases.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="berry" aria-labelledby="berry-titre">
+      <h2 id="berry-titre">6. La courbure laisse une trace</h2>
+      <div class="geo-deux">
+        <div>
+          <p>Faites glisser un avion en papier sur une sphère sans jamais le faire pivoter. Après une boucle fermée, il revient pourtant <b>tourné</b>, d'un angle égal à l'angle solide entouré.</p>
+          <p>L'espace des états quantiques est courbe, lui aussi. Un spin ½ guidé lentement le long d'une boucle revient avec une phase supplémentaire égale, au signe près, à la <b>moitié</b> de cet angle solide : c'est la phase de Berry.</p>
+          <p>Elle ne dépend que de la forme du chemin, pas de sa durée, et elle se mesure en laboratoire.</p>
+        </div>
+        <figure class="geo-image" data-f="berry">
+          <figcaption>La boucle entoure un huitième de sphère, soit un angle solide de π/2. L'avion cyan marque l'orientation de départ, le rouge fait le voyage.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="intrication" aria-labelledby="intrication-titre">
+      <h2 id="intrication-titre">7. L'intrication : une flèche pour deux</h2>
+      <p>Pour deux qubits, l'espace a quatre axes : |00⟩, |01⟩, |10⟩ et |11⟩. Les états où chaque qubit a sa propre flèche n'y forment qu'une surface mince. Tous les autres sont <b>intriqués</b>.</p>
+      <p>À l'intrication maximale, la paire a une direction parfaitement définie, mais aucun des deux qubits n'en a une à lui. Pris seul, chacun ne donne que du hasard.</p>
+      <p>Le test de Bell le vérifie. On mesure les deux particules selon quatre directions et on combine les corrélations en une somme S. Si les résultats étaient fixés d'avance et localement, S ne dépasserait pas 2. La géométrie quantique atteint <b>2√2 ≈ 2,83</b>, et l'expérience dépasse bien 2.</p>
+      <div class="geo-images">
+        <figure class="geo-image" data-f="intrication">
+          <figcaption>Le cyan et le rouge sont l'information portée par chaque qubit seul. Elle s'efface à mesure que l'intrication se tresse : elle n'existe plus que dans la paire.</figcaption>
+        </figure>
+        <figure class="geo-image" data-f="bell">
+          <figcaption>Chaque point du bassin est un choix d'angles de mesure, et l'altitude est la somme S. Aucune théorie locale à résultats fixés d'avance ne sort de l'eau. L'île est le territoire quantique.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="calcul" aria-labelledby="calcul-titre">
+      <h2 id="calcul-titre">8. L'informatique quantique : piloter la flèche</h2>
+      <p>Une porte à un qubit est une rotation de la sphère de Bloch. La porte de <b>Hadamard</b> est un demi-tour autour d'un axe incliné : elle crée une superposition à partir de |0⟩. Appliquée deux fois, elle ramène au départ.</p>
+      <p>L'algorithme de <b>Grover</b> cherche une bonne réponse parmi N. Il fait tourner la flèche dans un seul plan, par pas d'environ 2/√N radians, vers l'axe de la bonne réponse. Il suffit d'environ 0,8 × √N étapes.</p>
+      <p>Pour N = 64, cela fait 6 étapes, contre 32 essais environ en moyenne pour une recherche classique. Une étape de plus éloignerait la flèche du but : il faut savoir s'arrêter.</p>
+      <div class="geo-images">
+        <figure class="geo-image" data-f="hadamard">
+          <figcaption>La porte fait tourner tout le globe des états. La bille blanche est l'état du qubit.</figcaption>
+        </figure>
+        <figure class="geo-image" data-f="grover">
+          <figcaption>Les 64 réponses possibles. La hauteur d'une tour est son amplitude : à chaque étape, la bonne réponse grandit aux dépens des 63 autres.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="partie" id="limites" aria-labelledby="limites-titre">
+      <div class="encadre" id="limites-encadre">
+        <h2 id="limites-titre">Ce que la géométrie n'explique pas</h2>
+        <p>Elle dit comment calculer, mais pas pourquoi une mesure donne un seul résultat, ni lequel. Le passage de la flèche oblique à l'un des axes, le « problème de la mesure », reste débattu.</p>
+        <p>La flèche est-elle une chose réelle, ou un résumé de ce que l'on peut prédire ? Les interprétations divergent.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Billes brillantes utilisées par les images -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="b-ink" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e6eefc"/><stop offset="1" stop-color="#7f93ba"/></radialGradient>
+    <radialGradient id="b-red" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ffd3d9"/><stop offset=".45" stop-color="#ff5a6e"/><stop offset="1" stop-color="#8f1f30"/></radialGradient>
+  </defs></svg>
+
+  <script src="js/geometrie-quantique.js?v=1.0"></script>
+  <script src="js/recherche.js?v=1.3"></script>
+
+<script src="js/famzak-progres.js" data-site="quantumsite"></script>
+</body>
+</html>
