@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/style.css?v=2.17">
   <link rel="stylesheet" href="css/recherche.css?v=1.3">
   <link rel="stylesheet" href="css/spin.css?v=1.1">
-  <link rel="stylesheet" href="css/geometrie-quantique.css?v=1.0">
+  <link rel="stylesheet" href="css/geometrie-quantique.css?v=2.0">
 </head>
 <body class="page-spin page-geometrie">
 
@@ -76,10 +76,11 @@
         <div>
           <p class="chapeau"><b>L'idée centrale&nbsp;:</b> presque toute la mécanique quantique tient dans trois gestes de géométrie. Un état est une <b>direction</b>, une mesure est une <b>projection</b>, une évolution est une <b>rotation</b>.</p>
           <p>Cette géométrie n'est pas celle de l'espace qui nous entoure. Elle vit dans l'espace de Hilbert, où chaque axe représente un résultat de mesure possible.</p>
-          <p>Chaque image est en 3D&nbsp;: faites-la glisser pour la tourner. Le bouton la met en pause, le curseur la fait avancer. Pour les qubits, le <b>cyan</b> correspond au résultat 0, le <b>rouge</b> au résultat 1 et l'<b>or</b> à ce qui est entre les deux.</p>
+          <p>Chaque image est en 3D&nbsp;: faites-la glisser pour la tourner. Le bouton la met en pause, le curseur la fait avancer. </p>
+          <p>Ces images sont faites d'<b>ondes</b> qui se croisent et se superposent. Les traînées montrent leurs positions juste avant. Les points sont des <b>vertex</b> : un vertex (« sommet » en latin) est un point où plusieurs lignes se rejoignent. Autour, les ondes se prolongent dans le champ, ralenties pour rester lisibles.</p>
         </div>
         <figure class="geo-image geo-ouverture" data-f="hero">
-          <figcaption>Deux ondes qui interfèrent : la signature du monde quantique.</figcaption>
+          <figcaption>Deux ondes qui interfèrent : la signature du monde quantique. Aux vertex, leurs crêtes se rencontrent et s'additionnent.</figcaption>
         </figure>
       </div>
     </section>
@@ -94,7 +95,7 @@
           <p>La lumière en donne un exemple réel : la <b>direction de vibration</b> d'un photon, sa polarisation, est exactement un tel état.</p>
         </div>
         <figure class="geo-image" data-f="etat">
-          <figcaption>L'onde vibre d'abord à l'horizontale (|0⟩, cyan), puis bascule jusqu'à la verticale (|1⟩, rouge). Entre les deux, elle est dans une superposition. Le disque montre la direction de vibration.</figcaption>
+          <figcaption>L'onde pleine est la somme des deux autres, l'une horizontale (|0⟩), l'autre verticale (|1⟩). Elle bascule de l'une à l'autre : entre les deux, c'est une superposition. Aux vertex, les trois ondes se croisent. Sur le disque, le trait épais montre la direction de vibration.</figcaption>
         </figure>
       </div>
     </section>
@@ -108,7 +109,7 @@
           <p>La flèche est l'hypoténuse, de longueur 1, d'un triangle rectangle. Les deux carrés ont donc toujours une aire totale de 1 : les probabilités totalisent 100 %.</p>
         </div>
         <figure class="geo-image" data-f="born">
-          <figcaption>Aire cyan + aire rouge = aire dorée, quel que soit l'angle. Les trois dalles ont la même épaisseur, donc l'égalité vaut aussi pour les volumes.</figcaption>
+          <figcaption>Les aires des deux petits carrés font ensemble celle du grand, quel que soit l'angle. Chaque petit carré est parcouru par une onde ; dans le grand, les deux ondes se superposent. Le trait épais est la flèche de l'état.</figcaption>
         </figure>
       </div>
     </section>
@@ -122,7 +123,7 @@
           <p>Tourner autour de l'équateur change la <b>phase relative</b>. Elle est invisible dans P(0) et P(1), mais c'est elle qui produit les interférences. Pour la lumière, elle change la forme de l'onde : diagonale, elliptique, puis en hélice.</p>
         </div>
         <figure class="geo-image" data-f="bloch">
-          <figcaption>Le même état vu de deux façons : l'onde lumineuse à gauche, la bille blanche sur la sphère à droite. La couleur indique la probabilité : cyan pour 0, rouge pour 1, or pour 50/50.</figcaption>
+          <figcaption>Le même état vu de deux façons : l'onde lumineuse à gauche, le gros point sur la sphère à droite. Le long d'un parallèle, les probabilités ne changent pas ; le long d'un méridien, c'est la phase. À chaque vertex, une petite figure montre comment vibre l'onde de cet état.</figcaption>
         </figure>
       </div>
     </section>
@@ -137,7 +138,7 @@
           <p>Ce n'est pas une maladresse de l'appareil de mesure.</p>
         </div>
         <figure class="geo-image" data-f="incertitude">
-          <figcaption>La hauteur représente la densité de probabilité, et les deux collines gardent le même volume. Le produit des largeurs est ici à son minimum, ħ/2, noté 1 ; les écarts sont donnés par rapport à l'équilibre.</figcaption>
+          <figcaption>La hauteur représente la densité de probabilité, et les deux collines gardent le même volume. Dessous, des ondes se superposent en un paquet, trait épais : plus le paquet est étroit, plus leurs longueurs d'onde doivent différer. Le produit des largeurs est ici à son minimum, ħ/2, noté 1 ; les écarts sont donnés par rapport à l'équilibre.</figcaption>
         </figure>
       </div>
     </section>
@@ -151,7 +152,7 @@
           <p>Un état d'énergie définie n'a qu'une aiguille, donc aucun écart. Il est stationnaire, comme un atome dans son état fondamental.</p>
         </div>
         <figure class="geo-image" data-f="evolution">
-          <figcaption>Une particule dans une boîte, en superposition de deux niveaux d'énergie. Le relief est la probabilité de la trouver à chaque endroit : il ballotte au rythme de l'écart entre les phases.</figcaption>
+          <figcaption>Une particule dans une boîte, en superposition de deux niveaux d'énergie. Au fond, leurs deux ondes et leur somme, trait épais ; les vertex marquent leurs croisements. Le relief est la probabilité de trouver la particule à chaque endroit : il ballotte au rythme de l'écart entre les phases.</figcaption>
         </figure>
       </div>
     </section>
@@ -165,7 +166,7 @@
           <p>Elle ne dépend que de la forme du chemin, pas de sa durée, et elle se mesure en laboratoire.</p>
         </div>
         <figure class="geo-image" data-f="berry">
-          <figcaption>La boucle entoure un huitième de sphère, soit un angle solide de π/2. L'avion cyan marque l'orientation de départ, le rouge fait le voyage.</figcaption>
+          <figcaption>La boucle entoure un huitième de sphère, soit un angle solide de π/2. Ses côtés suivent les crêtes de trois ondes, qui se rencontrent à ses trois sommets. L'avion resté au pôle marque l'orientation de départ, l'autre fait le voyage.</figcaption>
         </figure>
       </div>
     </section>
@@ -177,10 +178,10 @@
       <p>Le test de Bell le vérifie. On mesure les deux particules selon quatre directions et on combine les corrélations en une somme S. Si les résultats étaient fixés d'avance et localement, S ne dépasserait pas 2. La géométrie quantique atteint <b>2√2 ≈ 2,83</b>, et l'expérience dépasse bien 2.</p>
       <div class="geo-images">
         <figure class="geo-image" data-f="intrication">
-          <figcaption>Le cyan et le rouge sont l'information portée par chaque qubit seul. Elle s'efface à mesure que l'intrication se tresse : elle n'existe plus que dans la paire.</figcaption>
+          <figcaption>Le motif d'ondes de chaque boule est l'information portée par ce qubit seul. Il s'efface à mesure que l'intrication grandit : l'information n'existe plus que dans les ondes communes à la paire.</figcaption>
         </figure>
         <figure class="geo-image" data-f="bell">
-          <figcaption>Chaque point du bassin est un choix d'angles de mesure, et l'altitude est la somme S. Aucune théorie locale à résultats fixés d'avance ne sort de l'eau. L'île est le territoire quantique.</figcaption>
+          <figcaption>Chaque point du bassin est un choix d'angles de mesure, et l'altitude est la somme S. Cette somme est elle-même faite de quatre sinusoïdes superposées. Aucune théorie locale à résultats fixés d'avance ne sort de l'eau. L'île est le territoire quantique.</figcaption>
         </figure>
       </div>
     </section>
@@ -192,10 +193,10 @@
       <p>Pour N = 64, cela fait 6 étapes, contre 32 essais environ en moyenne pour une recherche classique. Une étape de plus éloignerait la flèche du but : il faut savoir s'arrêter.</p>
       <div class="geo-images">
         <figure class="geo-image" data-f="hadamard">
-          <figcaption>La porte fait tourner tout le globe des états. La bille blanche est l'état du qubit.</figcaption>
+          <figcaption>La porte fait tourner toute la sphère des états, avec l'onde qui la parcourt. Le gros point est l'état du qubit, suivi de sa trace.</figcaption>
         </figure>
         <figure class="geo-image" data-f="grover">
-          <figcaption>Les 64 réponses possibles. La hauteur d'une tour est son amplitude : à chaque étape, la bonne réponse grandit aux dépens des 63 autres.</figcaption>
+          <figcaption>Les 64 réponses possibles, chacune avec son onde. La hauteur d'une tour est l'amplitude de cette onde : à chaque étape, la bonne réponse grandit aux dépens des 63 autres.</figcaption>
         </figure>
       </div>
     </section>
@@ -210,13 +211,8 @@
 
   </main>
 
-  <!-- Billes brillantes utilisées par les images -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <radialGradient id="b-ink" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e6eefc"/><stop offset="1" stop-color="#7f93ba"/></radialGradient>
-    <radialGradient id="b-red" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ffd3d9"/><stop offset=".45" stop-color="#ff5a6e"/><stop offset="1" stop-color="#8f1f30"/></radialGradient>
-  </defs></svg>
 
-  <script src="js/geometrie-quantique.js?v=1.0"></script>
+  <script src="js/geometrie-quantique.js?v=2.0"></script>
   <script src="js/recherche.js?v=1.3"></script>
 
 <script src="js/famzak-progres.js" data-site="quantumsite"></script>

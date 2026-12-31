@@ -1,19 +1,10 @@
-/* Version : 1.0 */
+/* Version : 2.0 */
 /* =====================================================================
    QuantumSite — page « Géométrie quantique »
    Complète css/spin.css (même fond, mêmes marges, même typographie) :
    mise en page texte / image et commandes des images 3D animées.
-   Code couleur des images : cyan = 0, rouge = 1, or = entre les deux.
+   Images claires, faites d'ondes : un champ (canvas) et le dessin 3D (svg) par-dessus.
    ===================================================================== */
-
-.page-geometrie {
-  --ink: var(--texte);
-  --blue: var(--cyan);
-  --red: #ff7c8c;                /* rouge du site, éclairci pour le texte */
-  --rule: var(--texte-doux);
-  --glass: #8fc4ff;
-  --sh: #01040c;
-}
 
 /* Texte à gauche, image à droite ; les parties à deux images les posent côte à côte */
 .geo-deux {
@@ -43,26 +34,27 @@
   background: rgba(8, 20, 48, 0.62);
   box-shadow: 0 18px 50px rgba(2, 8, 24, 0.45);
 }
-.geo-image svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 64vh;
-  cursor: grab;
-  touch-action: pan-y;
+.geo-vue {
+  position: relative;
+  width: min(100%, calc(64vh * var(--r)));
+  aspect-ratio: var(--r);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f6fb;
 }
-.geo-image svg:active { cursor: grabbing; }
-.geo-image svg text {
-  font: 500 17px "Jost", "Segoe UI", system-ui, sans-serif;
+.geo-vue canvas, .geo-vue svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.geo-vue svg { cursor: grab; touch-action: pan-y; }
+.geo-vue svg:active { cursor: grabbing; }
+.geo-vue svg text {
+  font: 600 17px "Jost", "Segoe UI", system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
-}
-.geo-image svg .h {
-  paint-order: stroke;
-  stroke: #08142f;
-  stroke-width: 4px;
-  stroke-linejoin: round;
 }
 
 .partie .geo-lecture {
