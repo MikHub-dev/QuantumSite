@@ -1,4 +1,4 @@
-/* Version : 2.0 */
+/* Version : 3.0 */
 /* =====================================================================
    QuantumSite — page « Géométrie quantique »
    Complète css/spin.css (même fond, mêmes marges, même typographie) :
@@ -19,6 +19,8 @@
   gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
   margin-top: 1.4rem;
 }
+
+.geo-suite { margin-top: 1.6rem; }
 
 .partie .geo-formule {
   font-family: "Jost", system-ui, sans-serif;

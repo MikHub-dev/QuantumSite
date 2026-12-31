@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/style.css?v=2.17">
   <link rel="stylesheet" href="css/recherche.css?v=1.3">
   <link rel="stylesheet" href="css/spin.css?v=1.1">
-  <link rel="stylesheet" href="css/geometrie-quantique.css?v=2.0">
+  <link rel="stylesheet" href="css/geometrie-quantique.css?v=3.0">
 </head>
 <body class="page-spin page-geometrie">
 
@@ -77,10 +77,10 @@
           <p class="chapeau"><b>L'idée centrale&nbsp;:</b> presque toute la mécanique quantique tient dans trois gestes de géométrie. Un état est une <b>direction</b>, une mesure est une <b>projection</b>, une évolution est une <b>rotation</b>.</p>
           <p>Cette géométrie n'est pas celle de l'espace qui nous entoure. Elle vit dans l'espace de Hilbert, où chaque axe représente un résultat de mesure possible.</p>
           <p>Chaque image est en 3D&nbsp;: faites-la glisser pour la tourner. Le bouton la met en pause, le curseur la fait avancer. </p>
-          <p>Ces images sont faites d'<b>ondes</b> qui se croisent et se superposent. Les traînées montrent leurs positions juste avant. Les points sont des <b>vertex</b> : un vertex (« sommet » en latin) est un point où plusieurs lignes se rejoignent. Autour, les ondes se prolongent dans le champ, ralenties pour rester lisibles.</p>
+          <p>Un repère à garder en tête&nbsp;: la <b>flèche épaisse</b>, c'est l'état. Les images sont aussi faites d'<b>ondes</b> qui se superposent. Les traînées montrent les positions juste avant, et les points noirs sont des <b>vertex</b> (« sommets » en latin)&nbsp;: des points où plusieurs lignes se rejoignent.</p>
         </div>
         <figure class="geo-image geo-ouverture" data-f="hero">
-          <figcaption>Deux ondes qui interfèrent : la signature du monde quantique. Aux vertex, leurs crêtes se rencontrent et s'additionnent.</figcaption>
+          <figcaption>Les trois gestes de cette page : la flèche a une direction, on la projette sur les axes, elle tourne.</figcaption>
         </figure>
       </div>
     </section>
@@ -95,7 +95,7 @@
           <p>La lumière en donne un exemple réel : la <b>direction de vibration</b> d'un photon, sa polarisation, est exactement un tel état.</p>
         </div>
         <figure class="geo-image" data-f="etat">
-          <figcaption>L'onde pleine est la somme des deux autres, l'une horizontale (|0⟩), l'autre verticale (|1⟩). Elle bascule de l'une à l'autre : entre les deux, c'est une superposition. Aux vertex, les trois ondes se croisent. Sur le disque, le trait épais montre la direction de vibration.</figcaption>
+          <figcaption>L'onde pleine est la somme des deux autres, l'une horizontale (|0⟩), l'autre verticale (|1⟩). Sur le disque, la flèche est l'état : elle suit la direction de vibration, et a et b sont ses parts sur les deux axes. Oblique, elle est une superposition.</figcaption>
         </figure>
       </div>
     </section>
@@ -109,7 +109,7 @@
           <p>La flèche est l'hypoténuse, de longueur 1, d'un triangle rectangle. Les deux carrés ont donc toujours une aire totale de 1 : les probabilités totalisent 100 %.</p>
         </div>
         <figure class="geo-image" data-f="born">
-          <figcaption>Les aires des deux petits carrés font ensemble celle du grand, quel que soit l'angle. Chaque petit carré est parcouru par une onde ; dans le grand, les deux ondes se superposent. Le trait épais est la flèche de l'état.</figcaption>
+          <figcaption>La flèche |ψ⟩ est l'hypoténuse du triangle. Le carré du bas a pour côté a, celui de droite b : leurs aires sont P(0) et P(1). Ensemble, elles font toujours l'aire du grand carré, construit sur la flèche.</figcaption>
         </figure>
       </div>
     </section>
@@ -118,12 +118,13 @@
       <h2 id="bloch-titre">3. La sphère de Bloch</h2>
       <div class="geo-deux">
         <div>
-          <p>Les nombres a et b sont complexes, et multiplier toute la flèche par une même phase ne change rien d'observable. Une fois cette redondance retirée, les états d'un qubit forment exactement une <b>sphère</b>.</p>
+          <p>Jusqu'ici, un <b>cercle</b> suffisait : deux résultats, donc deux axes. Mais a et b ont aussi une phase, et il faut un angle de plus : le cercle devient une <b>sphère</b>.</p>
+          <p>En effet, a et b sont des nombres complexes, et multiplier toute la flèche par une même phase ne change rien d'observable. Une fois cette redondance retirée, les états d'un qubit forment exactement une <b>sphère</b>.</p>
           <p>Les angles y sont doublés : les vibrations horizontale et verticale, perpendiculaires, deviennent deux pôles opposés.</p>
           <p>Tourner autour de l'équateur change la <b>phase relative</b>. Elle est invisible dans P(0) et P(1), mais c'est elle qui produit les interférences. Pour la lumière, elle change la forme de l'onde : diagonale, elliptique, puis en hélice.</p>
         </div>
         <figure class="geo-image" data-f="bloch">
-          <figcaption>Le même état vu de deux façons : l'onde lumineuse à gauche, le gros point sur la sphère à droite. Le long d'un parallèle, les probabilités ne changent pas ; le long d'un méridien, c'est la phase. À chaque vertex, une petite figure montre comment vibre l'onde de cet état.</figcaption>
+          <figcaption>Le même état vu de deux façons : l'onde lumineuse à gauche, la flèche à droite. Sans phase, les états forment un cercle et l'onde vibre toujours en ligne droite ; avec une phase, le cercle se gonfle en sphère. Quand la flèche tourne autour de l'axe vertical, les probabilités ne changent pas, seule la phase change. À chaque croisement des lignes, une petite figure montre comment vibre l'onde de cet état.</figcaption>
         </figure>
       </div>
     </section>
@@ -134,6 +135,13 @@
         <div>
           <p>Mesurer une autre grandeur, c'est projeter sur d'autres axes. Si les deux systèmes sont inclinés l'un par rapport à l'autre, aucune flèche ne peut être alignée sur les deux à la fois.</p>
           <p>Une réponse <b>certaine</b> dans l'un est donc <b>incertaine</b> dans l'autre.</p>
+        </div>
+        <figure class="geo-image" data-f="axes">
+          <figcaption>Deux mesures, donc deux systèmes d'axes, inclinés de 45°. Quand la flèche est alignée sur un axe de la première mesure, le résultat est certain ; pour l'autre, c'est alors une chance sur deux.</figcaption>
+        </figure>
+      </div>
+      <div class="geo-deux geo-suite">
+        <div>
           <p>La position et l'impulsion sont deux systèmes d'axes de ce genre. Le principe de Heisenberg en découle : préciser l'une étale forcément l'autre. Il se démontre par l'inégalité de Cauchy-Schwarz : un cosinus ne dépasse pas 1.</p>
           <p>Ce n'est pas une maladresse de l'appareil de mesure.</p>
         </div>
@@ -152,7 +160,7 @@
           <p>Un état d'énergie définie n'a qu'une aiguille, donc aucun écart. Il est stationnaire, comme un atome dans son état fondamental.</p>
         </div>
         <figure class="geo-image" data-f="evolution">
-          <figcaption>Une particule dans une boîte, en superposition de deux niveaux d'énergie. Au fond, leurs deux ondes et leur somme, trait épais ; les vertex marquent leurs croisements. Le relief est la probabilité de trouver la particule à chaque endroit : il ballotte au rythme de l'écart entre les phases.</figcaption>
+          <figcaption>Une particule dans une boîte, en superposition de deux niveaux d'énergie. En haut, l'aiguille de phase de chaque niveau, et leur écart. Au fond de la boîte, leurs deux ondes et leur somme, trait épais. Le relief est la probabilité de trouver la particule à chaque endroit : il ballotte au rythme de l'écart entre les phases.</figcaption>
         </figure>
       </div>
     </section>
@@ -166,7 +174,7 @@
           <p>Elle ne dépend que de la forme du chemin, pas de sa durée, et elle se mesure en laboratoire.</p>
         </div>
         <figure class="geo-image" data-f="berry">
-          <figcaption>La boucle entoure un huitième de sphère, soit un angle solide de π/2. Ses côtés suivent les crêtes de trois ondes, qui se rencontrent à ses trois sommets. L'avion resté au pôle marque l'orientation de départ, l'autre fait le voyage.</figcaption>
+          <figcaption>La boucle entoure un huitième de sphère, soit un angle solide de π/2. L'avion resté au pôle marque l'orientation de départ, l'autre fait le voyage sans jamais pivoter. À l'arrivée, l'angle entre les deux est de 90°.</figcaption>
         </figure>
       </div>
     </section>
@@ -178,10 +186,10 @@
       <p>Le test de Bell le vérifie. On mesure les deux particules selon quatre directions et on combine les corrélations en une somme S. Si les résultats étaient fixés d'avance et localement, S ne dépasserait pas 2. La géométrie quantique atteint <b>2√2 ≈ 2,83</b>, et l'expérience dépasse bien 2.</p>
       <div class="geo-images">
         <figure class="geo-image" data-f="intrication">
-          <figcaption>Le motif d'ondes de chaque boule est l'information portée par ce qubit seul. Il s'efface à mesure que l'intrication grandit : l'information n'existe plus que dans les ondes communes à la paire.</figcaption>
+          <figcaption>En haut, la flèche de la paire, sur deux des quatre axes : elle garde toujours sa longueur. Dans les boules, la flèche propre à chaque qubit raccourcit jusqu'à disparaître : l'information n'existe plus que dans la paire.</figcaption>
         </figure>
         <figure class="geo-image" data-f="bell">
-          <figcaption>Chaque point du bassin est un choix d'angles de mesure, et l'altitude est la somme S. Cette somme est elle-même faite de quatre sinusoïdes superposées. Aucune théorie locale à résultats fixés d'avance ne sort de l'eau. L'île est le territoire quantique.</figcaption>
+          <figcaption>Le cadran montre les quatre directions de mesure : A et A′ pour une particule, B et B′ pour l'autre. Le gros point du bassin, relié au cadran, représente ce réglage : sa place donne les angles entre les directions, et son altitude la somme S. L'angle B–A′ est toujours pris égal à A–B. Aucune théorie locale à résultats fixés d'avance ne sort de l'eau. L'île est le territoire quantique.</figcaption>
         </figure>
       </div>
     </section>
@@ -193,10 +201,10 @@
       <p>Pour N = 64, cela fait 6 étapes, contre 32 essais environ en moyenne pour une recherche classique. Une étape de plus éloignerait la flèche du but : il faut savoir s'arrêter.</p>
       <div class="geo-images">
         <figure class="geo-image" data-f="hadamard">
-          <figcaption>La porte fait tourner toute la sphère des états, avec l'onde qui la parcourt. Le gros point est l'état du qubit, suivi de sa trace.</figcaption>
+          <figcaption>La porte fait tourner la sphère des états d'un demi-tour autour de l'axe de H. La flèche, l'état du qubit, est emportée de |0⟩ à |+⟩, puis revient.</figcaption>
         </figure>
         <figure class="geo-image" data-f="grover">
-          <figcaption>Les 64 réponses possibles, chacune avec son onde. La hauteur d'une tour est l'amplitude de cette onde : à chaque étape, la bonne réponse grandit aux dépens des 63 autres.</figcaption>
+          <figcaption>À gauche, la flèche tourne pas à pas vers l'axe de la bonne réponse. À droite, le même état : 64 réponses possibles, et la hauteur d'une tour est son amplitude : à chaque étape, la bonne réponse grandit aux dépens des 63 autres.</figcaption>
         </figure>
       </div>
     </section>
@@ -212,7 +220,7 @@
   </main>
 
 
-  <script src="js/geometrie-quantique.js?v=2.0"></script>
+  <script src="js/geometrie-quantique.js?v=3.0"></script>
   <script src="js/recherche.js?v=1.3"></script>
 
 <script src="js/famzak-progres.js" data-site="quantumsite"></script>
